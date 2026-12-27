@@ -27,9 +27,7 @@ export default function AboutPage() {
                   className="w-full aspect-[4/5] object-cover rounded-sm"
                 />
               ) : (
-                <div className="w-full aspect-[4/5] bg-ink-50 rounded-sm flex items-center justify-center">
-                  <span className="font-serif text-2xl text-ink-300">Davida Bostic</span>
-                </div>
+                <img src="/profile-monogram-800.png" alt="Davida Bostic" className="w-full aspect-square object-cover rounded-sm" />
               )}
             </div>
             <div className="lg:col-span-3">

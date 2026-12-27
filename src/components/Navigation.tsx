@@ -12,31 +12,25 @@ export default function Navigation() {
   const [open, setOpen] = useState(false);
 
   const linkClass = ({ isActive }: { isActive: boolean }) =>
-    `text-sm tracking-wide transition-colors duration-200 ${
-      isActive ? 'text-coral-600 font-semibold' : 'text-ink-700 hover:text-ink-900'
+    `text-xs font-semibold uppercase tracking-widest2 transition-colors duration-200 ${
+      isActive ? 'text-coral-600' : 'text-ink-700 hover:text-ink-900'
     }`;
 
   return (
-    <header className="sticky top-0 z-40 bg-cream/95 backdrop-blur border-b border-ink-100">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="flex items-center justify-between h-16 md:h-20">
-          <Link to="/" className="flex items-center gap-2.5" onClick={() => setOpen(false)}>
-            <img src="/logo-coral.png" alt="Verified & Reviewed logo" className="h-9 w-9 object-contain" />
-            <span className="font-serif text-lg md:text-xl font-semibold text-ink-900 tracking-tight">
-              Verified <span className="text-coral-500">&amp;</span> Reviewed
-            </span>
+    <header className="sticky top-0 z-40 bg-cream/95 backdrop-blur border-b border-ink-200">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <div className="flex items-center justify-between min-h-20 md:min-h-24">
+          <Link to="/" className="block shrink-0" onClick={() => setOpen(false)} aria-label="Verified & Reviewed home">
+            <img src="/header-logo-for-light-bg.png" alt="Verified & Reviewed" className="w-[190px] md:w-[235px] h-auto" />
           </Link>
 
           <nav className="hidden md:flex items-center gap-8" aria-label="Main navigation">
-            {NAV_LINKS.map((l) => (
-              <NavLink key={l.to} to={l.to} end={l.to === '/'} className={linkClass}>
-                {l.label}
+            {NAV_LINKS.map((link) => (
+              <NavLink key={link.to} to={link.to} end={link.to === '/'} className={linkClass}>
+                {link.label}
               </NavLink>
             ))}
-            <Link
-              to="/get-featured"
-              className="btn-primary !py-2.5 !px-5 text-sm"
-            >
+            <Link to="/get-featured" className="btn-primary !py-3 !px-5 text-xs uppercase tracking-widest2">
               Get Featured
             </Link>
           </nav>
@@ -54,27 +48,23 @@ export default function Navigation() {
       </div>
 
       {open && (
-        <nav className="md:hidden border-t border-ink-100 bg-cream px-4 pt-2 pb-6 space-y-1" aria-label="Mobile navigation">
-          {NAV_LINKS.map((l) => (
+        <nav className="md:hidden border-t border-ink-200 bg-cream px-4 pt-3 pb-6 space-y-1" aria-label="Mobile navigation">
+          {NAV_LINKS.map((link) => (
             <NavLink
-              key={l.to}
-              to={l.to}
-              end={l.to === '/'}
+              key={link.to}
+              to={link.to}
+              end={link.to === '/'}
               className={({ isActive }) =>
-                `block px-3 py-3 rounded-sm text-base ${
-                  isActive ? 'text-coral-600 font-semibold bg-coral-50' : 'text-ink-800 hover:bg-ink-50'
+                `block px-3 py-3 rounded-sm text-xs font-semibold uppercase tracking-widest2 ${
+                  isActive ? 'text-coral-600 bg-coral-50' : 'text-ink-800 hover:bg-ink-50'
                 }`
               }
               onClick={() => setOpen(false)}
             >
-              {l.label}
+              {link.label}
             </NavLink>
           ))}
-          <Link
-            to="/get-featured"
-            className="btn-primary w-full mt-3"
-            onClick={() => setOpen(false)}
-          >
+          <Link to="/get-featured" className="btn-primary w-full mt-3 text-xs uppercase tracking-widest2" onClick={() => setOpen(false)}>
             Get Featured
           </Link>
         </nav>
