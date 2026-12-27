@@ -2,41 +2,37 @@
 
 ## Product intent & audience
 
-- "Verified & Reviewed" — full rebuild replacing a legacy app (AI/Vibe search, directory, public reviews, accounts, credits) with an editorial blog + business services platform for founder Davida Bostic.
-- Two revenue engines: editorial blog (audience/trust) and paid coverage — $199 "Get Reviewed" (remote) and $499 "Get Verified & Reviewed" (on-site, eligibility confirmed pre-payment).
-- Audiences: general readers; business owners buying coverage; authorized admins.
-- No public user accounts, AI features, directory, or review submissions — removed by design.
-- FAQ content is admin-configurable in settings; no invented policies.
+- "Verified & Reviewed" — editorial blog + business services platform for founder Davida Bostic; legacy app (AI search, directory, public reviews, accounts) removed by design.
+- Revenue: editorial blog plus paid coverage — $199 "Get Reviewed" (remote), $499 "Get Verified & Reviewed" (on-site, eligibility confirmed pre-payment).
+- Audiences: general readers, business owners buying coverage, authorized admins.
 
 ## Brand personality & voice
 
-- Trustworthy, authentic, premium editorial magazine feel; honest assessments with transparent paid-coverage disclosure.
-- Warm and founder-led without being promotional; no fake ratings or testimonials.
-- Placeholder content only in labeled dev previews, never as published coverage.
+- Trustworthy, premium editorial magazine feel; transparent paid-coverage disclosure; founder-led without being promotional.
+- No fake ratings/testimonials; placeholder content only in labeled dev previews.
 
 ## Visual design & UX direction
 
-- Vite + React (JSX), Tailwind CSS, Lucide React icons; React Router; Supabase (Bolt cloud database) for backend.
-- Palette: warm whites, charcoal text, coral accents; serif headlines + clean sans body; coral logo retained from legacy brand.
-- Homepage: Featured Review, Latest Reviews grid, category filters, business promo, Meet Davida (editable stats), Stay Connected with newsletter signup.
-- Article pages: photo galleries, video support, Experience Report icons, two badge types, business contact/directions, sharing, related articles, paid-coverage disclosure.
-- Intentional "something good is on the way" empty state before real content exists.
-- Fully responsive, accessible, lazy-loaded optimized images, paginated feeds.
+- Vite + React (JSX), Tailwind, Lucide React icons, React Router, Supabase backend.
+- Warm whites, charcoal text, coral accents; serif headlines + sans body; coral logo retained.
+- Homepage: Featured Review, Latest Reviews grid, category filters, business promo, Meet Davida, Stay Connected newsletter.
+- Article pages: galleries, video, Experience Report icons, two badge types, contact/directions, sharing, related articles, disclosure.
+- Footer Connect section now includes a subtle "Admin Login" link to the dashboard sign-in (deliberately low-key for regular visitors).
+- Intentional "something good is on the way" empty state; responsive, accessible, lazy-loaded images, paginated feeds.
 
 ## Decisions, constraints & rationale
 
-- **Build status: complete** — typecheck clean, production build passing. Legacy code, dependencies, and serverless functions fully removed.
-- Database live: articles, categories, media, Experience Report attributes, packages, orders, payments, newsletter, settings tables with strict access policies; admin authorization locked to ksweat48@gmail.com and Davidab30@gmail.com; public reads limited to published content.
-- Site pages done: home, Reviews archive, article pages, About, Get Featured, order form, confirmation, privacy, terms.
-- Admin dashboard at /admin: sign-in gate, overview stats, article editor (drafts, scheduling, featured selection, badges, Experience Report, SEO), media library, order manager (full status workflow), settings panel controlling bio, stats, socials, packages copy, FAQs, categories, attributes.
-- Orders currently save with "pending payment" status; no card charged.
-- **Stripe intentionally deferred** — user has an account; will connect via https://bolt.new/setup/stripe after site creation. Do not block site work for payments; checkout wired later end-to-end. Follow all server-side price validation/webhook/idempotency security rules when connecting.
-- Newsletter signup is a day-one feature (implemented) — do not block on it.
-- SEO: sitemap, robots.txt, canonical/Open Graph tags, structured article data, Netlify redirects from old URLs.
-- User-side follow-ups communicated: create Supabase admin user accounts/passwords for the two admin emails; fill Website Settings (bio, portrait, socials).
+- **Build complete**; typecheck/build clean. Public-page "permission denied" error resolved: public read policy added on the admin-check helper that category lists and Get Featured depend on.
+- Database live with strict policies; admin authorization locked to ksweat48@gmail.com and Davidab30@gmail.com (admin account passwords must be created by the owner in Supabase Auth — never in code or chat).
+- Pages done: home, Reviews archive, articles, About, Get Featured, order form, confirmation, privacy, terms.
+- Admin dashboard at /admin: sign-in gate, stats, article editor (drafts, scheduling, featured, badges, Experience Report, SEO), media library, order manager, settings panel (bio, stats, socials, packages, FAQs, categories, attributes).
+- First-review publishing flow established: Articles → New article → save & publish; homepage featured slot set via star control in Articles list.
+- Orders save as "pending payment"; **Stripe deferred** — connect via https://bolt.new/setup/stripe with server-side price validation/webhooks/idempotency; don't block site work on payments.
+- SEO: sitemap, robots.txt, canonical/OG tags, structured data, Netlify redirects from legacy URLs.
 
 ## Open questions & assumptions
 
-- FAQ specifics, travel/expense policies, service-area eligibility rules, and turnaround expectations pending admin configuration in settings.
+- FAQ specifics, travel/expense policies, service-area eligibility, turnaround expectations pending admin settings configuration.
 - Assumes genuine photography/content supplied by admin for published reviews.
-- Assume Stripe account credentials/keys will be supplied later; test-mode validation required before launch.
+- Stripe keys to be supplied later; test-mode validation required before launch.
+- Awaiting confirmation that the first review has been drafted and published after admin sign-in.
