@@ -2,330 +2,96 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Notification dot for pending reviews */
-.notification-dot {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  background-color: #ef4444; /* Red color */
-  border-radius: 50%;
-  flex-shrink: 0;
-  animation: pulse 2s infinite;
-}
-
-@keyframes pulse {
-  0%, 100% {
-    opacity: 1;
+@layer base {
+  html {
+    scroll-behavior: smooth;
   }
-  50% {
-    opacity: 0.5;
+  body {
+    @apply bg-cream text-ink-900 font-sans antialiased;
+    line-height: 1.5;
   }
-}
-
-/* WordPress Content Typography & Spacing */
-@layer components {
-  .prose {
-    @apply max-w-none;
-  }
-  
-  /* WordPress content styling with proper hierarchy and spacing */
-  .wordpress-content {
-    @apply font-lora text-neutral-700 leading-relaxed;
-  }
-  
-  .wordpress-content h1 {
-    @apply font-cinzel text-3xl md:text-4xl font-bold text-neutral-900 mt-12 mb-6 first:mt-0;
+  h1, h2, h3, h4 {
+    @apply font-serif;
     line-height: 1.2;
   }
-  
-  .wordpress-content h2 {
-    @apply font-cinzel text-2xl md:text-3xl font-bold text-neutral-900 mt-10 mb-5;
-    line-height: 1.3;
-  }
-  
-  .wordpress-content h3 {
-    @apply font-poppins text-xl md:text-2xl font-semibold text-neutral-900 mt-8 mb-4;
-    line-height: 1.4;
-  }
-  
-  .wordpress-content h4 {
-    @apply font-poppins text-lg md:text-xl font-semibold text-neutral-900 mt-6 mb-3;
-    line-height: 1.4;
-  }
-  
-  .wordpress-content h5 {
-    @apply font-poppins text-base md:text-lg font-semibold text-neutral-900 mt-6 mb-3;
-    line-height: 1.5;
-  }
-  
-  .wordpress-content h6 {
-    @apply font-poppins text-sm md:text-base font-semibold text-neutral-900 mt-4 mb-2;
-    line-height: 1.5;
-  }
-  
-  /* Paragraph spacing for bite-sized content */
-  .wordpress-content p {
-    @apply mb-6 text-base md:text-lg leading-relaxed;
-  }
-  
-  /* List styling */
-  .wordpress-content ul,
-  .wordpress-content ol {
-    @apply mb-6 pl-6;
-  }
-  
-  .wordpress-content li {
-    @apply mb-2 text-base md:text-lg leading-relaxed;
-  }
-  
-  .wordpress-content ul li {
-    @apply list-disc;
-  }
-  
-  .wordpress-content ol li {
-    @apply list-decimal;
-  }
-  
-  /* Blockquote styling */
-  .wordpress-content blockquote {
-    @apply border-l-4 border-primary-500 pl-6 py-4 my-8 bg-neutral-50 rounded-r-lg;
-  }
-  
-  .wordpress-content blockquote p {
-    @apply text-lg italic text-neutral-600 mb-0;
-  }
-  
-  /* Link styling */
-  .wordpress-content a {
-    @apply text-primary-500 hover:text-primary-600 underline transition-colors duration-200;
-  }
-  
-  /* Strong/Bold text */
-  .wordpress-content strong,
-  .wordpress-content b {
-    @apply font-semibold text-neutral-900;
-  }
-  
-  /* Emphasis/Italic text */
-  .wordpress-content em,
-  .wordpress-content i {
-    @apply italic;
-  }
-  
-  /* Code styling */
-  .wordpress-content code {
-    @apply bg-neutral-100 text-neutral-800 px-2 py-1 rounded text-sm font-mono;
-  }
-  
-  .wordpress-content pre {
-    @apply bg-neutral-900 text-neutral-100 p-4 rounded-lg overflow-x-auto my-6;
-  }
-  
-  .wordpress-content pre code {
-    @apply bg-transparent text-neutral-100 p-0;
-  }
-  
-  /* Table styling */
-  .wordpress-content table {
-    @apply w-full border-collapse border border-neutral-200 my-6;
-  }
-  
-  .wordpress-content th,
-  .wordpress-content td {
-    @apply border border-neutral-200 px-4 py-2 text-left;
-  }
-  
-  .wordpress-content th {
-    @apply bg-neutral-50 font-semibold;
-  }
-  
-  /* Image styling */
-  .wordpress-content img {
-    @apply rounded-lg shadow-sm my-6 max-w-full h-auto;
-  }
-  
-  /* HR styling */
-  .wordpress-content hr {
-    @apply border-neutral-200 my-8;
-  }
-  
-  /* Ensure proper spacing between all elements */
-  .wordpress-content > *:not(:last-child) {
-    @apply mb-6;
-  }
-  
-  /* Special spacing for headings followed by paragraphs */
-  .wordpress-content h1 + p,
-  .wordpress-content h2 + p,
-  .wordpress-content h3 + p,
-  .wordpress-content h4 + p,
-  .wordpress-content h5 + p,
-  .wordpress-content h6 + p {
-    @apply mt-0;
+  ::selection {
+    @apply bg-coral-200 text-ink-900;
   }
 }
 
-/* Utility classes for line clamping */
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 bg-coral-500 text-white font-medium tracking-wide rounded-sm transition-all duration-200 hover:bg-coral-600 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-400 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 border border-ink-300 text-ink-800 font-medium tracking-wide rounded-sm transition-all duration-200 hover:border-ink-900 hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-ink-400 focus-visible:ring-offset-2 disabled:opacity-50;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 text-ink-700 font-medium text-sm tracking-wide transition-colors duration-200 hover:text-coral-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-400 rounded-sm;
+  }
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-widest2 text-coral-600;
+  }
+  .input-field {
+    @apply w-full px-4 py-2.5 bg-white border border-ink-200 rounded-sm text-ink-900 placeholder-ink-400 text-sm transition-colors duration-200 focus:outline-none focus:border-coral-400 focus:ring-1 focus:ring-coral-400 disabled:opacity-60;
+  }
+  .input-label {
+    @apply block text-sm font-medium text-ink-800 mb-1.5;
+  }
+  .card-line {
+    @apply border border-ink-100 bg-white;
+  }
+}
+
 @layer utilities {
-  .scrollbar-hide {
-    -ms-overflow-style: none;  /* IE and Edge */
-    scrollbar-width: none;  /* Firefox */
+  .prose-editorial h2 {
+    @apply font-serif text-2xl md:text-3xl font-semibold text-ink-900 mt-10 mb-4;
   }
-  
-  .scrollbar-hide::-webkit-scrollbar {
-    display: none;  /* Chrome, Safari and Opera */
+  .prose-editorial h3 {
+    @apply font-serif text-xl md:text-2xl font-semibold text-ink-900 mt-8 mb-3;
   }
-  
-  /* Add shadow to navigation buttons */
-  .shadow-md {
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  .prose-editorial p {
+    @apply text-ink-800 leading-relaxed mb-5 text-[1.05rem];
   }
-
-  .text-shadow {
-    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+  .prose-editorial ul {
+    @apply list-disc pl-6 mb-5 space-y-2 text-ink-800;
   }
-
-  /* Animation classes for swipe transitions */
-  .swipe-enter {
-    transform: translateX(100%);
+  .prose-editorial ol {
+    @apply list-decimal pl-6 mb-5 space-y-2 text-ink-800;
   }
-  
-  .swipe-enter-active {
-    transform: translateX(0);
-    transition: transform 300ms ease-in-out;
+  .prose-editorial blockquote {
+    @apply border-l-4 border-coral-400 pl-5 italic text-ink-700 my-6 font-serif text-lg;
   }
-  
-  .swipe-exit {
-    transform: translateX(0);
+  .prose-editorial a {
+    @apply text-coral-600 underline underline-offset-2 hover:text-coral-700;
   }
-  
-  .swipe-exit-active {
-    transform: translateX(-100%);
-    transition: transform 300ms ease-in-out;
+  .prose-editorial img {
+    @apply rounded-sm my-6 w-full;
   }
-  
-  .swipe-prev-enter {
-    transform: translateX(-100%);
-  }
-  
-  .swipe-prev-enter-active {
-    transform: translateX(0);
-    transition: transform 300ms ease-in-out;
-  }
-  
-  .swipe-prev-exit {
-    transform: translateX(0);
-  }
-  
-  .swipe-prev-exit-active {
-    transform: translateX(100%);
-    transition: transform 300ms ease-in-out;
-  }
-  
-  .line-clamp-1 {
-    overflow: hidden;
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 1;
-  }
-  
-  .line-clamp-2 {
-    overflow: hidden;
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-  }
-  
-  .line-clamp-3 {
-    overflow: hidden;
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
-  }
-
-  /* App Mode Styles */
-  .app-mode-active {
-    overflow: hidden;
-    height: 100vh;
-    width: 100vw;
-    touch-action: pan-x;
-  }
-  
-  .search-bar-fixed {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 50;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3); 
-  }
-  
-  .back-toast {
-    position: fixed;
-    bottom: 20px;
-    left: 50%;
-    transform: translateX(-50%);
-    background-color: rgba(0, 0, 0, 0.8);
-    color: white;
-    padding: 8px 16px;
-    border-radius: 20px;
-    font-size: 14px;
-    z-index: 100;
-    animation: fadeIn 0.3s, fadeOut 0.3s 1.7s;
-  }
-  
-  .header-shadow {
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
-  }
-  
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translate(-50%, 20px); }
-    to { opacity: 1; transform: translate(-50%, 0); }
-  }
-  
-  @keyframes fadeOut {
-    from { opacity: 1; transform: translate(-50%, 0); }
-    to { opacity: 0; transform: translate(-50%, 20px); }
-  }
-
-  /* Hero background blur effect */
-  .hero-background-blur {
-    backdrop-filter: blur(3px);
-    -webkit-backdrop-filter: blur(3px);
+  .prose-editorial strong {
+    @apply font-semibold text-ink-900;
   }
 }
-  /* Falling Credits Animation */
-  .falling-credits-container {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    pointer-events: none;
-    overflow: hidden;
-    z-index: 1;
+
+/* Simple fade-up animation for page sections */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
   }
-  
-  .falling-credit {
-    position: absolute;
-    top: -20px;
-    animation: fall linear infinite;
-    pointer-events: none;
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
-  
-  @keyframes fall {
-    0% {
-      transform: translateY(-20px) rotate(0deg);
-      opacity: 0;
-    }
-    10% {
-      opacity: 1;
-    }
-    90% {
-      opacity: 1;
-    }
-    100% {
-      transform: translateY(520px) rotate(360deg);
-      opacity: 0;
-    }
-  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.5s ease-out both;
+}
+
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+.animate-spin-slow {
+  animation: spin-slow 1.2s linear infinite;
+}

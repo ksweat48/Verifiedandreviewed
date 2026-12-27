@@ -1,113 +1,78 @@
-import React, { lazy, Suspense, useState, useEffect } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import Navigation from './components/Navigation';
-import ScrollToTop from './components/ScrollToTop';
+import { AuthProvider } from './hooks/useAuth';
+import { getSiteSettings, DEFAULT_SETTINGS } from './services/content';
+import type { SiteSettings } from './types';
 import Footer from './components/Footer';
-import { useActivityTracking } from './hooks/useActivityTracking';
-import ToastNotification from './components/ToastNotification';
-import { useToast } from './hooks/useToast';
 
-// Lazy load pages to reduce initial bundle size
 const HomePage = lazy(() => import('./pages/HomePage'));
+const ReviewsPage = lazy(() => import('./pages/ReviewsPage'));
+const ArticlePage = lazy(() => import('./pages/ArticlePage'));
 const AboutPage = lazy(() => import('./pages/AboutPage'));
-const BlogPage = lazy(() => import('./pages/BlogPage'));
-const SinglePostPage = lazy(() => import('./pages/SinglePostPage'));
-const AdminDashboard = lazy(() => import('./pages/AdminDashboard'));
-const AccountPage = lazy(() => import('./pages/AccountPage'));
-const ReviewerDashboardPage = lazy(() => import('./pages/ReviewerDashboardPage'));
-const AddBusinessPage = lazy(() => import('./pages/AddBusinessPage'));
-const ManageOfferingsPage = lazy(() => import('./pages/ManageOfferingsPage'));
+const GetFeaturedPage = lazy(() => import('./pages/GetFeaturedPage'));
+const OrderPage = lazy(() => import('./pages/OrderPage'));
+const OrderConfirmationPage = lazy(() => import('./pages/OrderConfirmationPage'));
+const PrivacyPage = lazy(() => import('./pages/PrivacyPage'));
+const TermsPage = lazy(() => import('./pages/TermsPage'));
+const AdminPage = lazy(() => import('./pages/AdminPage'));
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 
-function App() {
-  const [isAppModeActive, setIsAppModeActive] = useState(false);
-  const location = useLocation();
-  const { toast, hideToast, showSuccess, showError, showWarning, showInfo } = useToast();
-  
-  // Enable automatic activity tracking
-  useActivityTracking();
-  
-  // Prevent immediate exit from the application by adding a dummy history entry
-  useEffect(() => {
-    // Only push state once when the app first loads
-    const hasInitialState = sessionStorage.getItem('app-initial-state');
-    if (!hasInitialState) {
-      window.history.pushState(null, '', window.location.href);
-      sessionStorage.setItem('app-initial-state', 'true');
-    }
-  }, []);
-  
-  // Apply no-scroll class to body when in app mode
-  useEffect(() => {
-    if (isAppModeActive) {
-      document.body.classList.add('app-mode-active');
-    } else {
-      document.body.classList.remove('app-mode-active');
-    }
-    
-    return () => {
-      document.body.classList.remove('app-mode-active');
-    };
-  }, [isAppModeActive]);
-  
-  // Make toast available globally
-  useEffect(() => {
-    const handleShowToast = (event: CustomEvent) => {
-      const { message, type } = event.detail;
-      if (type === 'success') {
-        showSuccess(message);
-      } else if (type === 'error') {
-        showError(message);
-      } else if (type === 'warning') {
-        showWarning(message);
-      } else {
-        showInfo(message);
-      }
-    };
-    
-    document.addEventListener('show-toast', handleShowToast as EventListener);
-    
-    return () => {
-      document.removeEventListener('show-toast', handleShowToast as EventListener);
-    };
-  }, []);
-  
+function PageLoader() {
   return (
-    <div className="min-h-screen bg-neutral-50">
-      <ScrollToTop />
-      {!isAppModeActive && <Navigation isAppModeActive={isAppModeActive} />}
-      
-      {/* Toast Notification */}
-      <ToastNotification
-        message={toast.message}
-        type={toast.type}
-        isVisible={toast.isVisible}
-        onClose={hideToast}
-      />
-      
-      <Suspense fallback={
-        <div className="min-h-[30vh] flex items-center justify-center">
-          <div className="animate-pulse text-center">
-            <div className="h-8 w-32 bg-neutral-200 rounded mx-auto mb-4"></div>
-            <div className="h-4 w-48 bg-neutral-200 rounded mx-auto"></div>
-          </div>
-        </div>
-      }>
-        <Routes>
-          <Route path="/" element={<HomePage isAppModeActive={isAppModeActive} setIsAppModeActive={setIsAppModeActive} />} />
-          <Route path="/about" element={<AboutPage />} />
-          <Route path="/blog" element={<BlogPage />} />
-          <Route path="/blogs" element={<BlogPage />} />
-          <Route path="/post/:slug" element={<SinglePostPage />} />
-          <Route path="/admin" element={<AdminDashboard />} />
-          <Route path="/dashboard" element={<ReviewerDashboardPage />} />
-          <Route path="/account" element={<AccountPage />} />
-          <Route path="/add-business" element={<AddBusinessPage />} />
-          <Route path="/manage-offerings" element={<ManageOfferingsPage />} />
-        </Routes>
-      </Suspense>
-      
+    <div className="min-h-[40vh] flex items-center justify-center">
+      <div className="h-8 w-8 border-2 border-coral-400 border-t-transparent rounded-full animate-spin-slow" />
     </div>
   );
+}
+
+function ScrollManager() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+}
+
+function App() {
+  const location = useLocation();
+  const isAdminRoute = location.pathname.startsWith('/admin');
+
+  return (
+    <AuthProvider>
+      <ScrollManager />
+      {!isAdminRoute && <Navigation />}
+      <div className={`flex flex-col ${isAdminRoute ? '' : 'min-h-screen'}`}>
+        <Suspense fallback={<PageLoader />}>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/reviews" element={<ReviewsPage />} />
+            <Route path="/reviews/:slug" element={<ArticlePage />} />
+            <Route path="/category/:slug" element={<ReviewsPage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/get-featured" element={<GetFeaturedPage />} />
+            <Route path="/order/:packageSlug" element={<OrderPage />} />
+            <Route path="/order/confirmation/:orderId" element={<OrderConfirmationPage />} />
+            <Route path="/privacy" element={<PrivacyPage />} />
+            <Route path="/terms" element={<TermsPage />} />
+            <Route path="/admin" element={<AdminPage />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </Suspense>
+        {!isAdminRoute && (
+          <FooterWithSettings />
+        )}
+      </div>
+    </AuthProvider>
+  );
+}
+
+function FooterWithSettings() {
+  const [settings, setSettings] = useState<SiteSettings>(DEFAULT_SETTINGS);
+  useEffect(() => {
+    getSiteSettings().then(setSettings).catch(() => {});
+  }, []);
+  return <Footer settings={settings} />;
 }
 
 export default App;

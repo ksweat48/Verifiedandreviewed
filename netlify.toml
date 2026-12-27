@@ -1,7 +1,6 @@
 [build]
   publish = "dist"
   command = "npm run build"
-  functions = "netlify/functions"
 
 [build.environment]
   NODE_VERSION = "18"
@@ -37,6 +36,48 @@
     X-XSS-Protection = "1; mode=block"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Legacy URL redirects — old app routes to their closest new equivalents
+[[redirects]]
+  from = "/blog"
+  to = "/reviews"
+  status = 301
+
+[[redirects]]
+  from = "/blogs"
+  to = "/reviews"
+  status = 301
+
+[[redirects]]
+  from = "/post/:slug"
+  to = "/reviews/:slug"
+  status = 301
+
+[[redirects]]
+  from = "/add-business"
+  to = "/get-featured"
+  status = 301
+
+[[redirects]]
+  from = "/account"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/dashboard"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/manage-offerings"
+  to = "/get-featured"
+  status = 301
+
+# Admin routes are client-rendered (noindex)
+[[redirects]]
+  from = "/admin/*"
+  to = "/admin"
+  status = 200
 
 # SPA redirect for React Router - MUST be last
 [[redirects]]
