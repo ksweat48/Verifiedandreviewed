@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { BookOpen, Check, ChevronDown, ShieldCheck } from 'lucide-react';
+import { Check, ChevronDown, Star, ShieldCheck } from 'lucide-react';
 import FadeUp from '../components/FadeUp';
 import { getServicePackages, getSiteSettings, DEFAULT_SETTINGS } from '../services/content';
 import type { ServicePackage, SiteSettings } from '../types';
@@ -71,7 +71,7 @@ function PackageIcon({ slug }: { slug: string }) {
     </span>
   ) : (
     <span className="h-12 w-12 rounded-full border-2 border-ink-900 text-ink-900 flex items-center justify-center">
-      <BookOpen className="h-6 w-6" />
+      <Star className="h-6 w-6" />
     </span>
   );
 }

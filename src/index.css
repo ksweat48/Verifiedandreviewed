@@ -2,38 +2,18 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --vr-bottle-green: #16241E;
-  --vr-saffron: #C45E16;
-  --vr-straw-gold: #D4B56A;
-  --vr-cream: #F2EFE6;
-  --vr-cedar: #2C3F36;
-  --vr-background: var(--vr-cream);
-  --vr-background-dark: var(--vr-bottle-green);
-  --vr-surface-dark: var(--vr-cedar);
-  --vr-text: var(--vr-bottle-green);
-  --vr-text-on-dark: var(--vr-cream);
-  --vr-ampersand: var(--vr-saffron);
-  --vr-font-monogram: "Archivo Black", sans-serif;
-  --vr-font-body: "Montserrat", sans-serif;
-  --vr-font-display: "Bebas Neue", sans-serif;
-}
-
 @layer base {
   html {
     scroll-behavior: smooth;
   }
-
   body {
     @apply bg-cream text-ink-900 font-sans antialiased;
-    line-height: 1.6;
+    line-height: 1.5;
   }
-
   h1, h2, h3, h4 {
-    @apply font-sans;
+    @apply font-serif;
     line-height: 1.2;
   }
-
   ::selection {
     @apply bg-coral-200 text-ink-900;
   }
@@ -41,99 +21,68 @@
 
 @layer components {
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3 bg-coral-500 text-cream font-semibold tracking-wide rounded-sm transition-all duration-200 hover:bg-coral-600 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-400 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 bg-coral-500 text-white font-medium tracking-wide rounded-sm transition-all duration-200 hover:bg-coral-600 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-400 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
   }
-
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3 border border-ink-300 text-ink-800 font-semibold tracking-wide rounded-sm transition-all duration-200 hover:border-ink-900 hover:bg-ink-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-400 focus-visible:ring-offset-2 disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 border border-ink-300 text-ink-800 font-medium tracking-wide rounded-sm transition-all duration-200 hover:border-ink-900 hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-ink-400 focus-visible:ring-offset-2 disabled:opacity-50;
   }
-
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 px-4 py-2 text-ink-700 font-semibold text-sm tracking-wide transition-colors duration-200 hover:text-coral-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-400 rounded-sm;
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 text-ink-700 font-medium text-sm tracking-wide transition-colors duration-200 hover:text-coral-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-400 rounded-sm;
   }
-
   .eyebrow {
     @apply text-xs font-semibold uppercase tracking-widest2 text-coral-600;
   }
-
   .input-field {
-    @apply w-full px-4 py-2.5 bg-cream border border-ink-200 rounded-sm text-ink-900 placeholder-ink-400 text-sm transition-colors duration-200 focus:outline-none focus:border-coral-400 focus:ring-1 focus:ring-coral-400 disabled:opacity-60;
+    @apply w-full px-4 py-2.5 bg-white border border-ink-200 rounded-sm text-ink-900 placeholder-ink-400 text-sm transition-colors duration-200 focus:outline-none focus:border-coral-400 focus:ring-1 focus:ring-coral-400 disabled:opacity-60;
   }
-
   .input-label {
-    @apply block text-sm font-semibold text-ink-800 mb-1.5;
+    @apply block text-sm font-medium text-ink-800 mb-1.5;
   }
-
   .card-line {
-    @apply border border-ink-100 bg-cream;
-  }
-
-  .campaign-heading {
-    font-family: var(--vr-font-display);
-    font-weight: 400;
-    text-transform: uppercase;
-    letter-spacing: 0.01em;
-  }
-
-  .wordmark {
-    font-family: var(--vr-font-body);
-    font-weight: 700;
-  }
-
-  .ampersand {
-    color: var(--vr-ampersand);
+    @apply border border-ink-100 bg-white;
   }
 }
 
 @layer utilities {
-  .bg-white {
-    background-color: var(--vr-cream);
-  }
-
-  .text-white {
-    color: var(--vr-cream);
-  }
-
   .prose-editorial h2 {
-    @apply font-sans text-2xl md:text-3xl font-bold text-ink-900 mt-10 mb-4;
+    @apply font-serif text-2xl md:text-3xl font-semibold text-ink-900 mt-10 mb-4;
   }
-
   .prose-editorial h3 {
-    @apply font-sans text-xl md:text-2xl font-bold text-ink-900 mt-8 mb-3;
+    @apply font-serif text-xl md:text-2xl font-semibold text-ink-900 mt-8 mb-3;
   }
-
   .prose-editorial p {
     @apply text-ink-800 leading-relaxed mb-5 text-[1.05rem];
   }
-
   .prose-editorial ul {
     @apply list-disc pl-6 mb-5 space-y-2 text-ink-800;
   }
-
   .prose-editorial ol {
     @apply list-decimal pl-6 mb-5 space-y-2 text-ink-800;
   }
-
   .prose-editorial blockquote {
-    @apply border-l-4 border-coral-400 pl-5 italic text-ink-700 my-6 font-sans text-lg;
+    @apply border-l-4 border-coral-400 pl-5 italic text-ink-700 my-6 font-serif text-lg;
   }
-
   .prose-editorial a {
     @apply text-coral-600 underline underline-offset-2 hover:text-coral-700;
   }
-
   .prose-editorial img {
     @apply rounded-sm my-6 w-full;
   }
-
   .prose-editorial strong {
-    @apply font-bold text-ink-900;
+    @apply font-semibold text-ink-900;
   }
 }
 
+/* Simple fade-up animation for page sections */
 @keyframes fade-up {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .animate-fade-up {
@@ -143,7 +92,6 @@
 @keyframes spin-slow {
   to { transform: rotate(360deg); }
 }
-
 .animate-spin-slow {
   animation: spin-slow 1.2s linear infinite;
 }

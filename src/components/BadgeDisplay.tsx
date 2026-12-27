@@ -1,4 +1,4 @@
-import { BookOpen, ShieldCheck } from 'lucide-react';
+import { ShieldCheck, Star } from 'lucide-react';
 import type { Badge } from '../types';
 
 interface BadgeDisplayProps {
@@ -31,7 +31,7 @@ export function BadgeDisplay({ badge, size = 'sm' }: BadgeDisplayProps) {
       className={`inline-flex items-center ${sizeClass} font-medium uppercase tracking-widest2 rounded-full border border-ink-300 bg-white text-ink-700`}
       title="Editorial feature by Davida Bostic"
     >
-      <BookOpen className={size === 'sm' ? 'h-3 w-3' : 'h-3.5 w-3.5'} />
+      <Star className={size === 'sm' ? 'h-3 w-3' : 'h-3.5 w-3.5'} />
       Reviewed
     </span>
   );

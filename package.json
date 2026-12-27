@@ -6,7 +6,6 @@
     "dev": "vite",
     "build": "node scripts/build-sitemap.mjs && vite build",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit -p tsconfig.app.json",
     "preview": "vite preview",
     "netlify:dev": "netlify dev",
     "netlify:build": "npm run build",
