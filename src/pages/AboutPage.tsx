@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { BadgeExplainer } from '../components/BadgeDisplay';
 import FadeUp from '../components/FadeUp';
-import NewsletterForm from '../components/NewsletterForm';
 import { getSiteSettings, DEFAULT_SETTINGS } from '../services/content';
 import type { SiteSettings } from '../types';
 
@@ -16,75 +16,63 @@ export default function AboutPage() {
 
   return (
     <main>
-      <section className="bg-white border-b border-ink-100">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 md:py-20">
-          <div className="grid grid-cols-1 lg:grid-cols-5 gap-10 lg:gap-16 items-center">
-            <div className="lg:col-span-2">
-              {settings.portrait_url ? (
-                <img
-                  src={settings.portrait_url}
-                  alt="Davida Bostic"
-                  className="w-full aspect-[4/5] object-cover rounded-sm"
-                />
-              ) : (
-                <div className="w-full aspect-[4/5] bg-ink-50 rounded-sm flex items-center justify-center">
-                  <span className="font-serif text-2xl text-ink-300">Davida Bostic</span>
-                </div>
+      <section className="mx-auto max-w-journal px-5 pb-20 pt-16 sm:px-8 md:pb-32 md:pt-24 lg:px-12">
+        <div className="grid items-end gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-24">
+          <FadeUp>
+            {settings.portrait_url ? (
+              <img src={settings.portrait_url} alt="Davida Bostic" className="w-full object-cover" />
+            ) : (
+              <div className="flex aspect-[4/5] items-end bg-cedar p-8 text-cream"><span className="text-3xl font-bold">Davida Bostic</span></div>
+            )}
+          </FadeUp>
+          <FadeUp delay={100}>
+            <p className="text-[10px] font-semibold uppercase tracking-widest2 text-saffron">About Davida</p>
+            <h1 className="mt-5 max-w-2xl text-5xl font-bold leading-[0.98] tracking-[-0.05em] text-bottle md:text-7xl">A good story starts with showing up.</h1>
+            <div className="mt-8 max-w-xl space-y-5 text-sm leading-8 text-cedar">
+              {settings.bio ? settings.bio.split('\n\n').map((paragraph, index) => <p key={index}>{paragraph}</p>) : (
+                <>
+                  <p>Davida Bostic follows the details that make a place worth remembering: the welcome, the atmosphere, the care and the feeling you take with you when you leave.</p>
+                  <p>Verified &amp; Reviewed is her visual journal of businesses, places and experiences explored with curiosity and shared with honesty.</p>
+                </>
               )}
             </div>
-            <div className="lg:col-span-3">
-              <p className="eyebrow mb-3">About</p>
-              <h1 className="font-serif text-4xl md:text-5xl font-semibold text-ink-900 mb-6">
-                Davida Bostic
-              </h1>
-              <div className="text-ink-700 leading-relaxed space-y-4 mb-8">
-                {settings.bio ? (
-                  settings.bio.split('\n\n').map((p, i) => <p key={i}>{p}</p>)
-                ) : (
-                  <p>
-                    Davida Bostic is a professional business reviewer and content creator covering local
-                    businesses through authentic editorial features, professional photography, and honest
-                    firsthand experiences.
-                  </p>
-                )}
-              </div>
-              {settings.stats.length > 0 && (
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-6">
-                  {settings.stats.map((stat, i) => (
-                    <div key={i} className="border-l-2 border-coral-400 pl-4">
-                      <p className="font-serif text-2xl md:text-3xl font-semibold text-ink-900">{stat.value}</p>
-                      <p className="text-xs text-ink-500 uppercase tracking-wide mt-1">{stat.label}</p>
-                    </div>
-                  ))}
-                </div>
-              )}
-              {settings.stats_disclaimer && (
-                <p className="text-xs text-ink-400 mb-8 leading-relaxed">{settings.stats_disclaimer}</p>
-              )}
-              <div className="flex flex-wrap gap-3">
-                <Link to="/reviews" className="btn-primary">
-                  Read the Reviews <ArrowRight className="h-4 w-4" />
-                </Link>
-                <Link to="/get-featured" className="btn-secondary">
-                  Get Your Business Featured
-                </Link>
-              </div>
-            </div>
-          </div>
+            <Link to="/reviews" className="editorial-link mt-8 text-[10px] uppercase">Explore the journal <ArrowUpRight className="h-3.5 w-3.5" /></Link>
+          </FadeUp>
         </div>
       </section>
 
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-12 md:py-20">
+      {settings.stats.length > 0 && (
+        <section className="border-y border-bottle/15 bg-paper">
+          <div className="mx-auto grid max-w-journal gap-8 px-5 py-12 sm:grid-cols-3 sm:px-8 md:py-16 lg:px-12">
+            {settings.stats.map((stat, index) => (
+              <div key={index} className="border-l border-saffron pl-5">
+                <p className="text-3xl font-bold text-bottle md:text-4xl">{stat.value}</p>
+                <p className="mt-2 text-[10px] font-semibold uppercase tracking-editorial text-cedar">{stat.label}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <section className="mx-auto max-w-3xl px-5 py-20 sm:px-8 md:py-32">
         <FadeUp>
-          <div className="card-line rounded-sm p-8 md:p-12 max-w-2xl mx-auto text-center">
-            <p className="eyebrow mb-3">Stay Connected</p>
-            <h2 className="font-serif text-2xl md:text-3xl font-semibold text-ink-900 mb-4">Follow the journey</h2>
-            <p className="text-ink-600 text-sm leading-relaxed mb-6">
-              New reviews, behind-the-scenes moments, and local favorites — straight to your inbox or feed.
-            </p>
-            {settings.newsletter_enabled && <NewsletterForm />}
+          <p className="text-[10px] font-semibold uppercase tracking-widest2 text-saffron">The editorial lens</p>
+          <h2 className="mt-5 text-4xl font-bold tracking-[-0.04em] text-bottle md:text-5xl">Not every story needs a score.</h2>
+          <div className="mt-7 space-y-5 text-sm leading-8 text-cedar">
+            <p>Reviewed means Davida has created an editorial feature to help a business be discovered. Verified &amp; Reviewed means she has personally visited, experienced and documented it firsthand.</p>
+            <p>When a firsthand experience has enough detail to support it, the Experience Report and weighted assessment offer a clearer view of what was observed. The Worth the Trip verdict belongs to Davida alone, and it is never attached automatically to a paid feature.</p>
           </div>
         </FadeUp>
+      </section>
+
+      <section className="bg-paper">
+        <div className="mx-auto max-w-3xl px-5 py-20 sm:px-8 md:py-24">
+          <div className="mb-10">
+            <p className="text-[10px] font-semibold uppercase tracking-widest2 text-saffron">Two kinds of coverage</p>
+            <h2 className="mt-4 text-3xl font-bold text-bottle md:text-4xl">The difference is firsthand experience.</h2>
+          </div>
+          <BadgeExplainer />
+        </div>
       </section>
     </main>
   );

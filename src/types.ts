@@ -1,4 +1,5 @@
 export type Badge = 'none' | 'reviewed' | 'verified';
+export type WorthVerdict = 'none' | 'worth_it' | 'not_worth_it';
 
 export interface Category {
   id: string;
@@ -54,12 +55,38 @@ export interface Article {
   seo_title: string | null;
   seo_description: string | null;
   og_image_url: string | null;
+  worth_verdict: WorthVerdict;
+  worth_verdict_text: string | null;
+  worth_the_trip_stamp: boolean;
+  evaluation_cleanliness: number | null;
+  evaluation_customer_service: number | null;
+  evaluation_health_options: number | null;
+  evaluation_ambiance: number | null;
+  evaluation_bonus: number | null;
+  evaluation_safety_accessibility: number | null;
   created_at: string;
   updated_at: string;
-  // joined
   categories?: Pick<Category, 'id' | 'slug' | 'name'> | null;
   article_experience_attributes?: ArticleExperienceAttribute[];
   article_media?: { media_id: string; sort_order: number; media_assets: MediaAsset }[];
+}
+
+export const EVALUATION_WEIGHTS = {
+  evaluation_cleanliness: 0.25,
+  evaluation_customer_service: 0.2,
+  evaluation_health_options: 0.2,
+  evaluation_ambiance: 0.15,
+  evaluation_bonus: 0.1,
+  evaluation_safety_accessibility: 0.1,
+} as const;
+
+export type EvaluationField = keyof typeof EVALUATION_WEIGHTS;
+
+export function getVerifiedRating(article: Pick<Article, EvaluationField>): number | null {
+  const entries = Object.entries(EVALUATION_WEIGHTS) as [EvaluationField, number][];
+  if (entries.some(([field]) => article[field] === null || article[field] === undefined)) return null;
+  const weightedScore = entries.reduce((total, [field, weight]) => total + Number(article[field]) * weight, 0);
+  return Math.round(weightedScore * 100) / 100;
 }
 
 export interface MediaAsset {

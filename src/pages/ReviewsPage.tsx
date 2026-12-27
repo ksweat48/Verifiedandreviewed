@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
-import { useParams, Link } from 'react-router-dom';
-import { ChevronLeft } from 'lucide-react';
+import { ArrowUpRight, ChevronLeft } from 'lucide-react';
+import { Link, useParams } from 'react-router-dom';
 import ArticleCard from '../components/ArticleCard';
-import { getPublishedArticles, getCategories } from '../services/content';
+import { getCategories, getPublishedArticles } from '../services/content';
 import type { Article, Category } from '../types';
 
 const PAGE_SIZE = 9;
@@ -20,20 +20,18 @@ export default function ReviewsPage() {
       setLoading(true);
       setError('');
       try {
-        const [res, cats] = await Promise.all([
+        const [result, categoryList] = await Promise.all([
           getPublishedArticles({ categorySlug, limit: PAGE_SIZE }),
           getCategories(),
         ]);
-        setArticles(res.articles);
-        setTotal(res.total);
-        setCategories(cats);
-        const cat = cats.find((c) => c.slug === categorySlug);
-        document.title = cat
-          ? `${cat.name} — Reviews | Verified & Reviewed`
-          : 'Reviews | Verified & Reviewed';
-      } catch (err) {
-        console.error(err);
-        setError('We had trouble loading reviews. Please try again.');
+        setArticles(result.articles);
+        setTotal(result.total);
+        setCategories(categoryList);
+        const activeCategory = categoryList.find((category) => category.slug === categorySlug);
+        document.title = activeCategory ? `${activeCategory.name} — Reviews | Verified & Reviewed` : 'Reviews | Verified & Reviewed';
+      } catch (loadError) {
+        console.error(loadError);
+        setError('We had trouble loading the review archive. Please try again.');
       } finally {
         setLoading(false);
       }
@@ -41,76 +39,52 @@ export default function ReviewsPage() {
     load();
   }, [categorySlug]);
 
-  const activeCategory = categories.find((c) => c.slug === categorySlug);
+  const activeCategory = categories.find((category) => category.slug === categorySlug);
 
   return (
-    <main className="max-w-6xl mx-auto px-4 sm:px-6 py-10 md:py-16">
-      <div className="mb-10">
+    <main className="mx-auto max-w-journal px-5 py-16 sm:px-8 md:py-24 lg:px-12">
+      <header className="max-w-3xl border-b border-bottle/20 pb-10">
         {categorySlug && (
-          <Link to="/reviews" className="inline-flex items-center gap-1 text-sm text-ink-500 hover:text-coral-600 transition-colors mb-4">
-            <ChevronLeft className="h-4 w-4" /> All reviews
+          <Link to="/reviews" className="editorial-link mb-8 text-[10px] uppercase">
+            <ChevronLeft className="h-3.5 w-3.5" /> All reviews
           </Link>
         )}
-        <p className="eyebrow mb-2">The review archive</p>
-        <h1 className="font-serif text-4xl md:text-5xl font-semibold text-ink-900">
-          {activeCategory ? activeCategory.name : 'Reviews'}
-        </h1>
-        {!loading && (
-          <p className="text-ink-500 text-sm mt-3">
-            {total} {total === 1 ? 'article' : 'articles'} published
-          </p>
-        )}
-      </div>
+        <p className="text-[10px] font-semibold uppercase tracking-widest2 text-saffron">The archive</p>
+        <h1 className="mt-4 text-5xl font-bold tracking-[-0.04em] text-bottle md:text-7xl">{activeCategory?.name || 'Reviews'}</h1>
+        {!loading && total > 0 && <p className="mt-5 text-xs uppercase tracking-editorial text-cedar">{total} {total === 1 ? 'story' : 'stories'}</p>}
+      </header>
 
-      <div className="flex flex-wrap gap-2.5 mb-10">
-        <Link
-          to="/reviews"
-          className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 border ${
-            !categorySlug
-              ? 'bg-ink-900 text-white border-ink-900'
-              : 'bg-white text-ink-700 border-ink-200 hover:border-ink-900'
-          }`}
-        >
-          All
-        </Link>
-        {categories.map((c) => (
-          <Link
-            key={c.id}
-            to={`/category/${c.slug}`}
-            className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 border ${
-              categorySlug === c.slug
-                ? 'bg-ink-900 text-white border-ink-900'
-                : 'bg-white text-ink-700 border-ink-200 hover:border-ink-900'
-            }`}
-          >
-            {c.name}
+      <nav className="flex flex-wrap gap-x-6 gap-y-3 py-8" aria-label="Review categories">
+        <Link to="/reviews" className={`text-xs font-semibold uppercase tracking-editorial transition-colors ${!categorySlug ? 'text-saffron' : 'text-cedar hover:text-saffron'}`}>All</Link>
+        {categories.map((category) => (
+          <Link key={category.id} to={`/category/${category.slug}`} className={`text-xs font-semibold uppercase tracking-editorial transition-colors ${categorySlug === category.slug ? 'text-saffron' : 'text-cedar hover:text-saffron'}`}>
+            {category.name}
           </Link>
         ))}
-      </div>
+      </nav>
 
       {loading ? (
-        <div className="py-24 flex justify-center">
-          <div className="h-8 w-8 border-2 border-coral-400 border-t-transparent rounded-full animate-spin-slow" />
+        <div className="flex min-h-[35vh] items-center justify-center">
+          <div className="h-8 w-8 animate-spin-slow rounded-full border-2 border-saffron border-t-transparent" />
         </div>
       ) : error ? (
-        <div className="py-20 text-center">
-          <p className="text-ink-600">{error}</p>
-        </div>
+        <div className="py-24 text-center text-sm text-cedar">{error}</div>
       ) : articles.length === 0 ? (
-        <div className="py-20 text-center max-w-md mx-auto">
-          <h2 className="font-serif text-2xl text-ink-900 mb-3">Nothing here yet</h2>
-          <p className="text-ink-600 text-sm leading-relaxed">
-            {activeCategory
-              ? `No reviews in ${activeCategory.name} have been published yet. Check back soon, or browse all reviews.`
-              : 'No reviews have been published yet. The first ones are on the way.'}
-          </p>
+        <div className="max-w-md py-24">
+          <h2 className="text-3xl font-bold text-bottle">Nothing here yet.</h2>
+          <p className="mt-4 text-sm leading-7 text-cedar">{activeCategory ? `No reviews in ${activeCategory.name} have been published yet.` : 'The first stories are on the way.'}</p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-          {articles.map((a, i) => (
-            <ArticleCard key={a.id} article={a} index={i} />
-          ))}
-        </div>
+        <>
+          <div className="grid grid-cols-1 gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-12 lg:gap-y-24">
+            {articles.map((article, index) => <ArticleCard key={article.id} article={article} index={index} editorial />)}
+          </div>
+          {total > articles.length && (
+            <div className="mt-20 text-center">
+              <Link to="/reviews" className="editorial-link text-[10px] uppercase">More stories <ArrowUpRight className="h-3.5 w-3.5" /></Link>
+            </div>
+          )}
+        </>
       )}
     </main>
   );

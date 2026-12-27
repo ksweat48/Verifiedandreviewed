@@ -1,82 +1,65 @@
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { Menu, X } from 'lucide-react';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
 
 const NAV_LINKS = [
-  { to: '/', label: 'Home' },
   { to: '/reviews', label: 'Reviews' },
-  { to: '/about', label: 'About Davida' },
+  { to: '/about', label: 'About' },
 ];
 
 export default function Navigation() {
   const [open, setOpen] = useState(false);
 
   const linkClass = ({ isActive }: { isActive: boolean }) =>
-    `text-sm tracking-wide transition-colors duration-200 ${
-      isActive ? 'text-coral-600 font-semibold' : 'text-ink-700 hover:text-ink-900'
+    `relative text-xs font-semibold uppercase tracking-editorial transition-colors duration-200 after:absolute after:-bottom-2 after:left-0 after:h-px after:bg-saffron after:transition-all after:duration-300 ${
+      isActive ? 'text-saffron after:w-full' : 'text-bottle hover:text-saffron after:w-0 hover:after:w-full'
     }`;
 
+  function closeMenu() {
+    setOpen(false);
+  }
+
   return (
-    <header className="sticky top-0 z-40 bg-cream/95 backdrop-blur border-b border-ink-100">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="flex items-center justify-between h-16 md:h-20">
-          <Link to="/" className="flex items-center gap-2.5" onClick={() => setOpen(false)}>
-            <img src="/logo-coral.png" alt="Verified & Reviewed logo" className="h-9 w-9 object-contain" />
-            <span className="font-serif text-lg md:text-xl font-semibold text-ink-900 tracking-tight">
-              Verified <span className="text-coral-500">&amp;</span> Reviewed
-            </span>
+    <header className="relative z-40 border-b border-bottle/15 bg-cream">
+      <div className="mx-auto flex max-w-journal items-center justify-between px-5 py-5 sm:px-8 lg:px-12">
+        <Link to="/" className="block w-[205px] sm:w-[250px]" onClick={closeMenu} aria-label="Verified & Reviewed home">
+          <img src="/Verified_&_Reviewed_logo_lockup.png" alt="Verified & Reviewed" className="h-auto w-full" />
+        </Link>
+
+        <nav className="hidden items-center gap-9 md:flex" aria-label="Main navigation">
+          {NAV_LINKS.map((link) => (
+            <NavLink key={link.to} to={link.to} className={linkClass}>
+              {link.label}
+            </NavLink>
+          ))}
+          <Link to="/get-featured" className="editorial-link text-xs uppercase">
+            Get Featured <ArrowUpRight className="h-3.5 w-3.5" />
           </Link>
+        </nav>
 
-          <nav className="hidden md:flex items-center gap-8" aria-label="Main navigation">
-            {NAV_LINKS.map((l) => (
-              <NavLink key={l.to} to={l.to} end={l.to === '/'} className={linkClass}>
-                {l.label}
-              </NavLink>
-            ))}
-            <Link
-              to="/get-featured"
-              className="btn-primary !py-2.5 !px-5 text-sm"
-            >
-              Get Featured
-            </Link>
-          </nav>
-
-          <button
-            type="button"
-            className="md:hidden p-2 text-ink-800 hover:text-coral-600 transition-colors"
-            onClick={() => setOpen(!open)}
-            aria-label={open ? 'Close menu' : 'Open menu'}
-            aria-expanded={open}
-          >
-            {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-          </button>
-        </div>
+        <button
+          type="button"
+          className="p-2 text-bottle transition-colors hover:text-saffron md:hidden"
+          onClick={() => setOpen((value) => !value)}
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          aria-expanded={open}
+        >
+          {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+        </button>
       </div>
 
       {open && (
-        <nav className="md:hidden border-t border-ink-100 bg-cream px-4 pt-2 pb-6 space-y-1" aria-label="Mobile navigation">
-          {NAV_LINKS.map((l) => (
-            <NavLink
-              key={l.to}
-              to={l.to}
-              end={l.to === '/'}
-              className={({ isActive }) =>
-                `block px-3 py-3 rounded-sm text-base ${
-                  isActive ? 'text-coral-600 font-semibold bg-coral-50' : 'text-ink-800 hover:bg-ink-50'
-                }`
-              }
-              onClick={() => setOpen(false)}
-            >
-              {l.label}
-            </NavLink>
-          ))}
-          <Link
-            to="/get-featured"
-            className="btn-primary w-full mt-3"
-            onClick={() => setOpen(false)}
-          >
-            Get Featured
-          </Link>
+        <nav className="border-t border-bottle/15 bg-cream px-5 py-5 md:hidden" aria-label="Mobile navigation">
+          <div className="flex flex-col gap-5">
+            {NAV_LINKS.map((link) => (
+              <NavLink key={link.to} to={link.to} className={linkClass} onClick={closeMenu}>
+                {link.label}
+              </NavLink>
+            ))}
+            <Link to="/get-featured" className="editorial-link text-xs uppercase" onClick={closeMenu}>
+              Get Featured <ArrowUpRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
         </nav>
       )}
     </header>

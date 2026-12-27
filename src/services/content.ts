@@ -70,7 +70,10 @@ function articleSelect() {
     city, state, visit_date, is_paid_coverage, disclosure_text, status, is_featured,
     published_at, author_name, author_image_url, business_phone, business_email,
     business_website, business_address, directions_url, seo_title, seo_description,
-    og_image_url, category_id, body, created_at, updated_at,
+    og_image_url, worth_verdict, worth_verdict_text, worth_the_trip_stamp,
+    evaluation_cleanliness, evaluation_customer_service, evaluation_health_options,
+    evaluation_ambiance, evaluation_bonus, evaluation_safety_accessibility,
+    category_id, body, created_at, updated_at,
     categories ( id, slug, name )
   `;
 }

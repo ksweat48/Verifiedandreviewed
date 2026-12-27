@@ -6,79 +6,115 @@
   html {
     scroll-behavior: smooth;
   }
+
   body {
-    @apply bg-cream text-ink-900 font-sans antialiased;
+    @apply bg-cream text-bottle font-sans antialiased;
     line-height: 1.5;
   }
-  h1, h2, h3, h4 {
-    @apply font-serif;
-    line-height: 1.2;
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    line-height: 1.12;
   }
+
   ::selection {
-    @apply bg-coral-200 text-ink-900;
+    @apply bg-saffron text-cream;
   }
 }
 
 @layer components {
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3 bg-coral-500 text-white font-medium tracking-wide rounded-sm transition-all duration-200 hover:bg-coral-600 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-400 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+    @apply inline-flex items-center justify-center gap-2 border border-bottle bg-bottle px-6 py-3 text-sm font-semibold tracking-editorial text-cream transition-colors duration-200 hover:border-saffron hover:bg-saffron focus:outline-none focus-visible:ring-2 focus-visible:ring-saffron focus-visible:ring-offset-2 focus-visible:ring-offset-cream disabled:cursor-not-allowed disabled:opacity-50;
   }
+
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3 border border-ink-300 text-ink-800 font-medium tracking-wide rounded-sm transition-all duration-200 hover:border-ink-900 hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-ink-400 focus-visible:ring-offset-2 disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 border border-bottle px-6 py-3 text-sm font-semibold tracking-editorial text-bottle transition-colors duration-200 hover:bg-bottle hover:text-cream focus:outline-none focus-visible:ring-2 focus-visible:ring-saffron focus-visible:ring-offset-2 focus-visible:ring-offset-cream disabled:opacity-50;
   }
+
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 px-4 py-2 text-ink-700 font-medium text-sm tracking-wide transition-colors duration-200 hover:text-coral-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-400 rounded-sm;
+    @apply inline-flex items-center justify-center gap-2 px-3 py-2 text-sm font-semibold tracking-editorial text-bottle transition-colors duration-200 hover:text-saffron focus:outline-none focus-visible:ring-2 focus-visible:ring-saffron;
   }
+
   .eyebrow {
-    @apply text-xs font-semibold uppercase tracking-widest2 text-coral-600;
+    @apply text-[10px] font-semibold uppercase tracking-widest2 text-saffron;
   }
+
   .input-field {
-    @apply w-full px-4 py-2.5 bg-white border border-ink-200 rounded-sm text-ink-900 placeholder-ink-400 text-sm transition-colors duration-200 focus:outline-none focus:border-coral-400 focus:ring-1 focus:ring-coral-400 disabled:opacity-60;
+    @apply w-full border border-ink-200 bg-paper px-4 py-3 text-sm text-bottle placeholder-ink-400 transition-colors duration-200 focus:border-saffron focus:outline-none focus:ring-1 focus:ring-saffron disabled:opacity-60;
   }
+
   .input-label {
-    @apply block text-sm font-medium text-ink-800 mb-1.5;
+    @apply mb-1.5 block text-sm font-semibold text-bottle;
   }
+
   .card-line {
-    @apply border border-ink-100 bg-white;
+    @apply border border-ink-200 bg-paper;
+  }
+
+  .editorial-link {
+    @apply relative inline-flex items-center gap-2 text-sm font-semibold tracking-editorial text-bottle transition-colors hover:text-saffron;
+  }
+
+  .editorial-link::after {
+    @apply absolute -bottom-1 left-0 h-px w-0 bg-saffron transition-all duration-300 content-[''];
+  }
+
+  .editorial-link:hover::after,
+  .editorial-link:focus-visible::after {
+    @apply w-full;
   }
 }
 
 @layer utilities {
+  .prose-editorial {
+    max-width: 68ch;
+  }
+
   .prose-editorial h2 {
-    @apply font-serif text-2xl md:text-3xl font-semibold text-ink-900 mt-10 mb-4;
+    @apply mb-5 mt-14 text-2xl font-bold text-bottle md:text-3xl;
   }
+
   .prose-editorial h3 {
-    @apply font-serif text-xl md:text-2xl font-semibold text-ink-900 mt-8 mb-3;
+    @apply mb-4 mt-10 text-xl font-bold text-bottle md:text-2xl;
   }
+
   .prose-editorial p {
-    @apply text-ink-800 leading-relaxed mb-5 text-[1.05rem];
+    @apply mb-6 text-[1rem] leading-[1.85] text-cedar;
   }
+
   .prose-editorial ul {
-    @apply list-disc pl-6 mb-5 space-y-2 text-ink-800;
+    @apply mb-6 list-disc space-y-2 pl-6 text-cedar;
   }
+
   .prose-editorial ol {
-    @apply list-decimal pl-6 mb-5 space-y-2 text-ink-800;
+    @apply mb-6 list-decimal space-y-2 pl-6 text-cedar;
   }
+
   .prose-editorial blockquote {
-    @apply border-l-4 border-coral-400 pl-5 italic text-ink-700 my-6 font-serif text-lg;
+    @apply my-10 border-l-2 border-saffron pl-6 text-xl italic leading-relaxed text-bottle;
   }
+
   .prose-editorial a {
-    @apply text-coral-600 underline underline-offset-2 hover:text-coral-700;
+    @apply text-saffron underline decoration-saffron/40 underline-offset-4 hover:text-bottle;
   }
+
   .prose-editorial img {
-    @apply rounded-sm my-6 w-full;
+    @apply my-10 w-full;
   }
+
   .prose-editorial strong {
-    @apply font-semibold text-ink-900;
+    @apply font-bold text-bottle;
   }
 }
 
-/* Simple fade-up animation for page sections */
 @keyframes fade-up {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(16px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -86,12 +122,29 @@
 }
 
 .animate-fade-up {
-  animation: fade-up 0.5s ease-out both;
+  animation: fade-up 0.65s ease-out both;
 }
 
 @keyframes spin-slow {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
+
 .animate-spin-slow {
   animation: spin-slow 1.2s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

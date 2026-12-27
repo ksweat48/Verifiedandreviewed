@@ -42,7 +42,7 @@ function App() {
     <AuthProvider>
       <ScrollManager />
       {!isAdminRoute && <Navigation />}
-      <div className={`flex flex-col ${isAdminRoute ? '' : 'min-h-screen'}`}>
+      <div className={`flex flex-col ${isAdminRoute ? '' : 'min-h-screen bg-cream'}`}>
         <Suspense fallback={<PageLoader />}>
           <Routes>
             <Route path="/" element={<HomePage />} />

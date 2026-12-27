@@ -3,7 +3,8 @@ import { Loader2, Save, X } from 'lucide-react';
 import { supabase } from '../../services/supabase';
 import { useMediaUpload } from '../../services/mediaUpload';
 import { getCategories, getExperienceAttributes } from '../../services/content';
-import type { Article, Badge, Category, ExperienceAttribute } from '../../types';
+import { getVerifiedRating } from '../../types';
+import type { Article, Badge, Category, ExperienceAttribute, EvaluationField, WorthVerdict } from '../../types';
 
 interface Props {
   article: Article | null;
@@ -15,6 +16,15 @@ interface AttrValue {
   value_text: string;
   value_boolean: boolean | null;
 }
+
+const EVALUATION_FIELDS: { key: EvaluationField; label: string; weight: string }[] = [
+  { key: 'evaluation_cleanliness', label: 'Cleanliness & Hygiene', weight: '25%' },
+  { key: 'evaluation_customer_service', label: 'Customer Service', weight: '20%' },
+  { key: 'evaluation_health_options', label: 'Health-Conscious Options', weight: '20%' },
+  { key: 'evaluation_ambiance', label: 'Ambiance & Environment', weight: '15%' },
+  { key: 'evaluation_bonus', label: 'Bonus Factors', weight: '10%' },
+  { key: 'evaluation_safety_accessibility', label: 'Safety & Accessibility', weight: '10%' },
+];
 
 const EMPTY: Partial<Article> = {
   slug: '',
@@ -42,6 +52,15 @@ const EMPTY: Partial<Article> = {
   seo_title: '',
   seo_description: '',
   og_image_url: '',
+  worth_verdict: 'none',
+  worth_verdict_text: '',
+  worth_the_trip_stamp: false,
+  evaluation_cleanliness: null,
+  evaluation_customer_service: null,
+  evaluation_health_options: null,
+  evaluation_ambiance: null,
+  evaluation_bonus: null,
+  evaluation_safety_accessibility: null,
 };
 
 function slugify(text: string): string {
@@ -170,6 +189,15 @@ export default function ArticleEditor({ article, onClose }: Props) {
       seo_title: form.seo_title || null,
       seo_description: form.seo_description || null,
       og_image_url: form.og_image_url || null,
+      worth_verdict: form.worth_verdict ?? 'none',
+      worth_verdict_text: form.worth_verdict_text || null,
+      worth_the_trip_stamp: form.worth_the_trip_stamp ?? false,
+      evaluation_cleanliness: form.evaluation_cleanliness ?? null,
+      evaluation_customer_service: form.evaluation_customer_service ?? null,
+      evaluation_health_options: form.evaluation_health_options ?? null,
+      evaluation_ambiance: form.evaluation_ambiance ?? null,
+      evaluation_bonus: form.evaluation_bonus ?? null,
+      evaluation_safety_accessibility: form.evaluation_safety_accessibility ?? null,
       updated_at: new Date().toISOString(),
     };
 
@@ -186,7 +214,7 @@ export default function ArticleEditor({ article, onClose }: Props) {
     }
 
     if (saveError) {
-      setError(saveError.includes('duplicate') ? 'The URL slug is already in use. Please change it.' : `Save failed: ${saveError}`);
+      setError(saveError.includes('duplicate') ? 'The URL slug is already in use. Please change it.' : 'Could not save this article. Please try again.');
       setSaving(false);
       return;
     }
@@ -438,6 +466,50 @@ export default function ArticleEditor({ article, onClose }: Props) {
                   placeholder="Leave blank for the standard disclosure." />
               </div>
             )}
+          </fieldset>
+
+          <fieldset className="card-line rounded-sm p-6 space-y-4">
+            <legend className="eyebrow">Worth the Trip</legend>
+            <p className="text-xs text-ink-500 leading-relaxed">
+              Add a verdict only when the firsthand experience supports it. Paid coverage never assigns a verdict automatically.
+            </p>
+            <div>
+              <label className="input-label" htmlFor="worth_verdict">Final verdict</label>
+              <select id="worth_verdict" className="input-field" value={form.worth_verdict ?? 'none'} onChange={(e) => update('worth_verdict', e.target.value as WorthVerdict)}>
+                <option value="none">Not assigned</option>
+                <option value="worth_it">Worth the trip</option>
+                <option value="not_worth_it">Not worth the trip</option>
+              </select>
+            </div>
+            <div>
+              <label className="input-label" htmlFor="worth_verdict_text">Verdict explanation</label>
+              <textarea id="worth_verdict_text" rows={3} className="input-field" value={form.worth_verdict_text ?? ''} onChange={(e) => update('worth_verdict_text', e.target.value)} placeholder="Add the personal reasoning behind the verdict." />
+            </div>
+            <label className="flex items-start gap-2 text-sm text-ink-700">
+              <input type="checkbox" className="mt-1 h-4 w-4 accent-coral-500" checked={form.worth_the_trip_stamp ?? false} onChange={(e) => update('worth_the_trip_stamp', e.target.checked)} />
+              Show the Worth the Trip mark when the verdict is positive
+            </label>
+          </fieldset>
+
+          <fieldset className="card-line rounded-sm p-6 space-y-4">
+            <legend className="eyebrow">Weighted Assessment</legend>
+            <p className="text-xs text-ink-500 leading-relaxed">
+              Complete all six categories to make the 1.00–5.00 overall assessment visible on the article.
+            </p>
+            {EVALUATION_FIELDS.map((field) => (
+              <div key={field.key}>
+                <label className="input-label" htmlFor={field.key}>{field.label} <span className="font-normal text-ink-400">({field.weight})</span></label>
+                <select id={field.key} className="input-field" value={form[field.key] ?? ''} onChange={(e) => update(field.key, e.target.value ? Number(e.target.value) : null)}>
+                  <option value="">Not assessed</option>
+                  {[1, 2, 3, 4, 5].map((score) => <option key={score} value={score}>{score}.00</option>)}
+                </select>
+              </div>
+            ))}
+            {(() => {
+              const scoreFields = EVALUATION_FIELDS.reduce((scores, field) => ({ ...scores, [field.key]: form[field.key] ?? null }), {} as Pick<Article, EvaluationField>);
+              const rating = getVerifiedRating(scoreFields);
+              return <p className="border-t border-ink-100 pt-4 text-sm font-semibold text-ink-800">{rating === null ? 'Overall assessment appears after all categories are complete.' : `Overall assessment: ${rating.toFixed(2)} / 5.00`}</p>;
+            })()}
           </fieldset>
 
           <fieldset className="card-line rounded-sm p-6 space-y-4">

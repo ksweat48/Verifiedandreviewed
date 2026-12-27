@@ -1,72 +1,49 @@
 import { Link } from 'react-router-dom';
-import { MapPin, ArrowRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { BadgeDisplay } from './BadgeDisplay';
 import FadeUp from './FadeUp';
-import { formatArticleDate } from '../services/content';
 import type { Article } from '../types';
 
 interface ArticleCardProps {
   article: Article;
   index?: number;
+  editorial?: boolean;
 }
 
-export default function ArticleCard({ article, index = 0 }: ArticleCardProps) {
+export default function ArticleCard({ article, index = 0, editorial = false }: ArticleCardProps) {
+  const imageRatio = editorial ? (index % 3 === 1 ? 'aspect-[3/4]' : 'aspect-[4/3]') : 'aspect-[4/3]';
+
   return (
-    <FadeUp delay={(index % 3) * 80} className="h-full">
-      <article className="group h-full flex flex-col card-line rounded-sm overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5">
-        <Link to={`/reviews/${article.slug}`} className="block overflow-hidden aspect-[4/3] bg-ink-100">
+    <FadeUp delay={(index % 3) * 90} className="h-full">
+      <article className={`group h-full ${editorial && index % 3 === 1 ? 'md:pt-16' : ''}`}>
+        <Link to={`/reviews/${article.slug}`} className={`block overflow-hidden bg-ink-100 ${imageRatio}`}>
           {article.cover_image_url ? (
             <img
               src={article.cover_image_url}
               alt={article.cover_image_alt || article.headline}
-              loading="lazy"
-              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              loading={index < 2 ? 'eager' : 'lazy'}
+              className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]"
             />
           ) : (
-            <div className="h-full w-full flex items-center justify-center bg-ink-50">
-              <span className="font-serif text-3xl text-ink-200">V&amp;R</span>
+            <div className="flex h-full w-full items-center justify-center bg-cedar">
+              <span className="font-monoMark text-4xl text-cream/50">V&amp;R</span>
             </div>
           )}
         </Link>
-        <div className="flex flex-col flex-1 p-5 md:p-6">
-          <div className="flex flex-wrap items-center gap-2 mb-3">
+        <div className="pt-5">
+          <div className="mb-3 flex items-center gap-3">
             <BadgeDisplay badge={article.badge} />
-            {article.categories && (
-              <span className="text-xs uppercase tracking-widest2 text-ink-500 font-medium">
-                {article.categories.name}
-              </span>
-            )}
+            {article.is_paid_coverage && <span className="text-[9px] uppercase tracking-widest2 text-cedar">Paid coverage</span>}
           </div>
-          <h3 className="font-serif text-xl font-semibold text-ink-900 leading-snug mb-2">
-            <Link to={`/reviews/${article.slug}`} className="hover:text-coral-600 transition-colors">
+          <h3 className="max-w-md text-xl font-bold leading-tight text-bottle md:text-2xl">
+            <Link to={`/reviews/${article.slug}`} className="transition-colors hover:text-saffron">
               {article.headline}
             </Link>
           </h3>
-          <p className="text-sm text-ink-600 font-medium mb-2">{article.business_name}</p>
-          {article.excerpt && (
-            <p className="text-sm text-ink-600 leading-relaxed line-clamp-3 mb-4">{article.excerpt}</p>
-          )}
-          <div className="mt-auto flex items-center justify-between pt-4 border-t border-ink-100">
-            <span className="flex items-center gap-1 text-xs text-ink-500">
-              {article.city && article.state && (
-                <>
-                  <MapPin className="h-3.5 w-3.5" />
-                  {article.city}, {article.state}
-                  <span className="mx-1">·</span>
-                </>
-              )}
-              <time dateTime={article.published_at ?? undefined}>
-                {formatArticleDate(article.published_at)}
-              </time>
-            </span>
-            <Link
-              to={`/reviews/${article.slug}`}
-              className="inline-flex items-center gap-1 text-xs font-semibold text-coral-600 hover:text-coral-700 transition-colors"
-              aria-label={`Read full review of ${article.business_name}`}
-            >
-              Read <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-            </Link>
-          </div>
+          <p className="mt-2 text-xs uppercase tracking-editorial text-cedar">{article.business_name}</p>
+          <Link to={`/reviews/${article.slug}`} className="editorial-link mt-4 text-[10px] uppercase">
+            Read review <ArrowUpRight className="h-3.5 w-3.5" />
+          </Link>
         </div>
       </article>
     </FadeUp>

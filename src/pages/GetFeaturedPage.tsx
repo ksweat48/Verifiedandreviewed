@@ -1,78 +1,36 @@
 import { useEffect, useState } from 'react';
+import { ArrowUpRight, Check, ChevronDown } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { Check, ChevronDown, Star, ShieldCheck } from 'lucide-react';
 import FadeUp from '../components/FadeUp';
 import { getServicePackages, getSiteSettings, DEFAULT_SETTINGS } from '../services/content';
 import type { ServicePackage, SiteSettings } from '../types';
 
 const HOW_IT_WORKS = [
-  { title: 'Choose your package', text: 'Pick the coverage that fits your business goals.' },
-  { title: 'Submit your business information', text: 'Tell us about your business so we can prepare.' },
-  { title: 'Coordinate your coverage with Davida', text: 'Schedule your visit or share your materials.' },
-  { title: 'Davida creates your professional content', text: 'Writing, photography, and video come together.' },
-  { title: 'Your article is published and shared', text: 'Across the social channels included in your package.' },
+  ['01', 'Choose your coverage', 'Select the editorial package that fits your business.'],
+  ['02', 'Share your story', 'Send the details, materials and context Davida needs.'],
+  ['03', 'Make it real', 'Coordinate your remote feature or firsthand visit.'],
+  ['04', 'Go live', 'Your story is published and shared through the included channels.'],
 ];
 
 const DEFAULT_FAQS: { question: string; answer: string }[] = [
-  {
-    question: 'What is included in each package?',
-    answer: 'Every package includes a professionally written editorial article and promotional shares on social media. The Verified & Reviewed package adds an in-person visit with photography, video, and a media kit. See each package for the full list.',
-  },
-  {
-    question: 'What is the difference between Reviewed and Verified & Reviewed?',
-    answer: '"Reviewed" is an editorial feature researched and written by Davida without an in-person visit. "Verified & Reviewed" means Davida personally visited your business, experienced it firsthand, and documented it with original photo and video content.',
-  },
-  {
-    question: 'How long does the process take?',
-    answer: 'Timelines vary with scheduling and package type. After your order is confirmed, Davida will reach out to coordinate timing directly with you.',
-  },
-  {
-    question: 'Which locations are eligible for on-site coverage?',
-    answer: 'On-site coverage for the Verified & Reviewed package depends on service-area eligibility and appointment availability. Submit your business information and we will confirm before any payment is collected.',
-  },
-  {
-    question: 'Who covers travel or product experience expenses?',
-    answer: 'Expense arrangements are confirmed with you during scheduling, before your coverage begins.',
-  },
-  {
-    question: 'Can businesses use their published content and badges?',
-    answer: 'Yes. Each package includes a shareable published article link, and verified businesses receive official badge artwork they can display on their website and social media.',
-  },
-  {
-    question: 'What happens if the review includes constructive criticism?',
-    answer: 'Davida retains complete editorial control over her honest assessments. Coverage is professional and fair, but payment does not guarantee a positive review.',
-  },
+  { question: 'What is included in each package?', answer: 'Every package includes a professionally written editorial article and promotional social shares. The Verified & Reviewed package adds an in-person visit with photography, video and a media kit.' },
+  { question: 'What is the difference between Reviewed and Verified & Reviewed?', answer: 'Reviewed is an editorial feature researched and written by Davida without an in-person visit. Verified & Reviewed means Davida personally visited, experienced and documented your business firsthand.' },
+  { question: 'Does payment guarantee a positive review?', answer: 'No. Payment covers professional content creation, editorial coverage and the agreed promotional deliverables. It never guarantees a particular opinion, verdict, score or result.' },
+  { question: 'Which locations are eligible for on-site coverage?', answer: 'On-site coverage depends on service-area eligibility and appointment availability. Davida confirms those details before the visit.' },
 ];
 
 function FAQItem({ question, answer }: { question: string; answer: string }) {
   const [open, setOpen] = useState(false);
   return (
-    <div className="border-b border-ink-100">
-      <button
-        type="button"
-        className="w-full flex items-center justify-between gap-4 py-5 text-left group"
-        onClick={() => setOpen(!open)}
-        aria-expanded={open}
-      >
-        <span className="font-medium text-ink-900 group-hover:text-coral-600 transition-colors">{question}</span>
-        <ChevronDown className={`h-5 w-5 text-ink-400 flex-shrink-0 transition-transform duration-300 ${open ? 'rotate-180' : ''}`} />
+    <div className="border-b border-bottle/15">
+      <button type="button" className="flex w-full items-center justify-between gap-6 py-5 text-left text-sm font-semibold text-bottle" onClick={() => setOpen((value) => !value)} aria-expanded={open}>
+        {question}
+        <ChevronDown className={`h-4 w-4 flex-shrink-0 text-saffron transition-transform ${open ? 'rotate-180' : ''}`} />
       </button>
-      <div className={`grid transition-all duration-300 ${open ? 'grid-rows-[1fr] opacity-100 pb-5' : 'grid-rows-[0fr] opacity-0'}`}>
-        <p className="overflow-hidden text-sm text-ink-600 leading-relaxed">{answer}</p>
+      <div className={`grid transition-all duration-300 ${open ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}>
+        <p className="overflow-hidden pb-5 text-sm leading-7 text-cedar">{answer}</p>
       </div>
     </div>
-  );
-}
-
-function PackageIcon({ slug }: { slug: string }) {
-  return slug === 'get-verified-reviewed' ? (
-    <span className="h-12 w-12 rounded-full bg-coral-500 text-white flex items-center justify-center">
-      <ShieldCheck className="h-6 w-6" />
-    </span>
-  ) : (
-    <span className="h-12 w-12 rounded-full border-2 border-ink-900 text-ink-900 flex items-center justify-center">
-      <Star className="h-6 w-6" />
-    </span>
   );
 }
 
@@ -81,148 +39,80 @@ export default function GetFeaturedPage() {
   const [settings, setSettings] = useState<SiteSettings>(DEFAULT_SETTINGS);
 
   useEffect(() => {
-    document.title = 'Get Featured — Business Coverage Services | Verified & Reviewed';
-    Promise.all([getServicePackages(), getSiteSettings()])
-      .then(([pkgs, s]) => {
-        setPackages(pkgs.filter((p) => p.is_active));
-        setSettings(s);
-      })
-      .catch((err) => console.error(err));
+    document.title = 'Get Featured | Verified & Reviewed';
+    Promise.all([getServicePackages(), getSiteSettings()]).then(([servicePackages, siteSettings]) => {
+      setPackages(servicePackages.filter((servicePackage) => servicePackage.is_active));
+      setSettings(siteSettings);
+    }).catch((error) => console.error(error));
   }, []);
 
   const faqs = settings.faqs.length > 0 ? settings.faqs : DEFAULT_FAQS;
 
   return (
     <main>
-      {/* Hero */}
-      <section className="bg-white border-b border-ink-100">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 py-14 md:py-20 text-center">
-          <p className="eyebrow mb-4">Business coverage services</p>
-          <h1 className="font-serif text-4xl md:text-6xl font-semibold text-ink-900 mb-6 leading-tight">
-            Your Business Deserves to Be Discovered.
-          </h1>
-          <div className="text-ink-600 leading-relaxed max-w-2xl mx-auto space-y-4">
-            <p>
-              I'm Davida Bostic, a business reviewer and digital content creator with over 10 million Google
-              review views, 40,000 monthly Pinterest engagements, and thousands of local business reviews.
-            </p>
-            <p>
-              Let me tell your business's story through professional content, honest experiences and meaningful
-              social media exposure.
-            </p>
+      <section className="bg-bottle text-cream">
+        <div className="mx-auto grid max-w-journal gap-12 px-5 py-16 sm:px-8 md:py-24 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:gap-24 lg:px-12">
+          <div>
+            <p className="text-[10px] font-semibold uppercase tracking-widest2 text-straw">For business owners</p>
+            <h1 className="mt-5 max-w-3xl text-5xl font-bold leading-[0.98] tracking-[-0.05em] text-cream md:text-7xl">Your business deserves to be discovered.</h1>
           </div>
-          {settings.stats.length > 0 && (
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mt-10 max-w-2xl mx-auto">
-              {settings.stats.map((stat, i) => (
-                <div key={i} className="border border-ink-100 rounded-sm px-4 py-5">
-                  <p className="font-serif text-2xl font-semibold text-coral-600">{stat.value}</p>
-                  <p className="text-xs text-ink-500 uppercase tracking-wide mt-1">{stat.label}</p>
-                </div>
-              ))}
-            </div>
-          )}
+          <div className="max-w-md border-l border-straw pl-6 text-sm leading-8 text-cream/75">
+            <p>I’m Davida Bostic, a business reviewer and digital content creator sharing the places and experiences worth knowing.</p>
+            <p className="mt-5">Bring me the story behind your business and I’ll help make it visible through thoughtful editorial coverage.</p>
+          </div>
         </div>
       </section>
 
-      {/* Packages */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-12 md:py-20">
-        <div className="text-center mb-12">
-          <p className="eyebrow mb-2">Coverage packages</p>
-          <h2 className="font-serif text-3xl md:text-4xl font-semibold text-ink-900">Choose your coverage</h2>
+      {settings.stats.length > 0 && (
+        <section className="border-b border-bottle/15 bg-paper">
+          <div className="mx-auto grid max-w-journal gap-8 px-5 py-10 sm:grid-cols-3 sm:px-8 md:py-14 lg:px-12">
+            {settings.stats.map((stat, index) => <div key={index}><p className="text-2xl font-bold text-bottle">{stat.value}</p><p className="mt-2 text-[10px] uppercase tracking-editorial text-cedar">{stat.label}</p></div>)}
+          </div>
+        </section>
+      )}
+
+      <section className="mx-auto max-w-journal px-5 py-20 sm:px-8 md:py-28 lg:px-12">
+        <div className="mb-12 max-w-2xl">
+          <p className="text-[10px] font-semibold uppercase tracking-widest2 text-saffron">Coverage packages</p>
+          <h2 className="mt-4 text-4xl font-bold tracking-[-0.04em] text-bottle md:text-5xl">Choose your story.</h2>
         </div>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
-          {packages.map((pkg, idx) => {
-            const premium = pkg.slug === 'get-verified-reviewed';
+        <div className="grid gap-8 lg:grid-cols-2">
+          {packages.map((pkg, index) => {
+            const verified = pkg.slug === 'get-verified-reviewed';
             return (
-              <FadeUp key={pkg.id} delay={idx * 100}>
-                <div
-                  className={`h-full flex flex-col rounded-sm p-8 md:p-10 transition-all duration-300 ${
-                    premium
-                      ? 'bg-ink-900 text-white shadow-xl ring-1 ring-coral-500/50'
-                      : 'card-line'
-                  }`}
-                >
-                  <div className="flex items-center justify-between mb-6">
-                    <PackageIcon slug={pkg.slug} />
-                    {premium && (
-                      <span className="text-[10px] font-bold uppercase tracking-widest2 bg-coral-500 text-white px-3 py-1 rounded-full">
-                        Most complete
-                      </span>
-                    )}
+              <FadeUp key={pkg.id} delay={index * 100}>
+                <article className={`flex h-full flex-col p-7 md:p-10 ${verified ? 'bg-bottle text-cream' : 'border border-bottle/20 bg-paper text-bottle'}`}>
+                  <div className="flex items-start justify-between gap-6">
+                    <div><p className={`text-[10px] font-semibold uppercase tracking-widest2 ${verified ? 'text-straw' : 'text-saffron'}`}>{verified ? 'Firsthand coverage' : 'Editorial coverage'}</p><h3 className="mt-4 text-3xl font-bold">{pkg.name}</h3></div>
+                    <p className={`text-3xl font-bold ${verified ? 'text-straw' : 'text-bottle'}`}>${(pkg.price_cents / 100).toFixed(0)}</p>
                   </div>
-                  <h3 className={`font-serif text-2xl md:text-3xl font-semibold mb-2 ${premium ? 'text-white' : 'text-ink-900'}`}>
-                    {pkg.name}
-                  </h3>
-                  <p className={`font-serif text-3xl font-semibold mb-4 ${premium ? 'text-coral-400' : 'text-coral-600'}`}>
-                    ${(pkg.price_cents / 100).toFixed(0)}
-                  </p>
-                  {pkg.tagline && (
-                    <p className={`text-sm leading-relaxed mb-6 ${premium ? 'text-ink-200' : 'text-ink-600'}`}>
-                      {pkg.tagline}
-                    </p>
-                  )}
-                  <ul className="space-y-3 mb-8 flex-1">
-                    {pkg.inclusions.map((inc, i) => (
-                      <li key={i} className={`flex items-start gap-2.5 text-sm ${premium ? 'text-ink-100' : 'text-ink-700'}`}>
-                        <Check className={`h-4 w-4 mt-0.5 flex-shrink-0 ${premium ? 'text-coral-400' : 'text-coral-500'}`} />
-                        {inc}
-                      </li>
-                    ))}
+                  {pkg.tagline && <p className={`mt-6 max-w-lg text-sm leading-7 ${verified ? 'text-cream/75' : 'text-cedar'}`}>{pkg.tagline}</p>}
+                  <ul className="mt-8 flex-1 space-y-4 border-t border-current/15 pt-7">
+                    {pkg.inclusions.map((inclusion, inclusionIndex) => <li key={inclusionIndex} className={`flex gap-3 text-sm leading-6 ${verified ? 'text-cream/85' : 'text-cedar'}`}><Check className={`mt-1 h-4 w-4 flex-shrink-0 ${verified ? 'text-straw' : 'text-saffron'}`} />{inclusion}</li>)}
                   </ul>
-                  <Link
-                    to={`/order/${pkg.slug}`}
-                    className={premium ? 'btn-primary w-full bg-coral-500 hover:bg-coral-400' : 'btn-primary w-full'}
-                  >
-                    {pkg.name} — ${(pkg.price_cents / 100).toFixed(0)}
+                  <Link to={`/order/${pkg.slug}`} className={`mt-10 inline-flex items-center justify-center gap-2 border px-6 py-3 text-sm font-semibold uppercase tracking-editorial transition-colors ${verified ? 'border-straw bg-straw text-bottle hover:bg-cream' : 'border-bottle bg-bottle text-cream hover:bg-saffron hover:border-saffron'}`}>
+                    Start your feature <ArrowUpRight className="h-4 w-4" />
                   </Link>
-                  {pkg.disclaimer && (
-                    <p className={`text-xs mt-4 leading-relaxed ${premium ? 'text-ink-400' : 'text-ink-400'}`}>
-                      {pkg.disclaimer}
-                    </p>
-                  )}
-                </div>
+                  {pkg.disclaimer && <p className={`mt-5 text-xs leading-6 ${verified ? 'text-cream/50' : 'text-cedar/75'}`}>{pkg.disclaimer}</p>}
+                </article>
               </FadeUp>
             );
           })}
         </div>
       </section>
 
-      {/* How it works */}
-      <section className="bg-white border-y border-ink-100 py-12 md:py-20">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6">
-          <div className="text-center mb-12">
-            <p className="eyebrow mb-2">Simple process</p>
-            <h2 className="font-serif text-3xl md:text-4xl font-semibold text-ink-900">How It Works</h2>
-          </div>
-          <ol className="space-y-6">
-            {HOW_IT_WORKS.map((step, i) => (
-              <li key={i} className="flex items-start gap-5">
-                <span className="flex-shrink-0 h-10 w-10 rounded-full bg-coral-500 text-white font-serif font-semibold flex items-center justify-center">
-                  {i + 1}
-                </span>
-                <div>
-                  <h3 className="font-semibold text-ink-900 mb-1">{step.title}</h3>
-                  <p className="text-sm text-ink-600">{step.text}</p>
-                </div>
-              </li>
-            ))}
+      <section className="border-y border-bottle/15 bg-paper">
+        <div className="mx-auto max-w-4xl px-5 py-20 sm:px-8 md:py-28">
+          <div className="mb-12"><p className="text-[10px] font-semibold uppercase tracking-widest2 text-saffron">A clear process</p><h2 className="mt-4 text-4xl font-bold text-bottle md:text-5xl">How it works.</h2></div>
+          <ol className="grid gap-10 sm:grid-cols-2">
+            {HOW_IT_WORKS.map(([number, title, text]) => <li key={number} className="border-t border-bottle/20 pt-4"><span className="text-xs font-semibold tracking-editorial text-saffron">{number}</span><h3 className="mt-5 text-lg font-bold text-bottle">{title}</h3><p className="mt-2 text-sm leading-7 text-cedar">{text}</p></li>)}
           </ol>
         </div>
       </section>
 
-      {/* FAQs */}
-      <section className="max-w-3xl mx-auto px-4 sm:px-6 py-12 md:py-20">
-        <div className="text-center mb-10">
-          <p className="eyebrow mb-2">Good to know</p>
-          <h2 className="font-serif text-3xl md:text-4xl font-semibold text-ink-900">
-            Frequently Asked Questions
-          </h2>
-        </div>
-        <div className="border-t border-ink-100">
-          {faqs.map((f, i) => (
-            <FAQItem key={i} question={f.question} answer={f.answer} />
-          ))}
-        </div>
+      <section className="mx-auto max-w-3xl px-5 py-20 sm:px-8 md:py-28">
+        <div className="mb-10"><p className="text-[10px] font-semibold uppercase tracking-widest2 text-saffron">Good to know</p><h2 className="mt-4 text-4xl font-bold text-bottle md:text-5xl">Questions, answered.</h2></div>
+        <div className="border-t border-bottle/15">{faqs.map((faq, index) => <FAQItem key={index} question={faq.question} answer={faq.answer} />)}</div>
       </section>
     </main>
   );
