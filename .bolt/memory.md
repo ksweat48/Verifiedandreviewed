@@ -17,13 +17,13 @@
 - Warm whites, charcoal text, coral accents; serif headlines + sans body; coral logo retained.
 - Homepage: Featured Review, Latest Reviews grid, category filters, business promo, Meet Davida, Stay Connected newsletter.
 - Article pages: galleries, video, Experience Report icons, two badge types, contact/directions, sharing, related articles, disclosure.
-- Footer Connect section now includes a subtle "Admin Login" link to the dashboard sign-in (deliberately low-key for regular visitors).
+- Footer Connect section includes a subtle "Admin Login" link to the dashboard sign-in (deliberately low-key for regular visitors).
 - Intentional "something good is on the way" empty state; responsive, accessible, lazy-loaded images, paginated feeds.
 
 ## Decisions, constraints & rationale
 
-- **Build complete**; typecheck/build clean. Public-page "permission denied" error resolved: public read policy added on the admin-check helper that category lists and Get Featured depend on.
-- Database live with strict policies; admin authorization locked to ksweat48@gmail.com and Davidab30@gmail.com (admin account passwords must be created by the owner in Supabase Auth — never in code or chat).
+- **Build complete**; typecheck/build clean. Public-page "permission denied" error resolved via public read policy on the admin-check helper used by category lists and Get Featured.
+- Database live with strict policies; admin authorization locked to ksweat48@gmail.com and Davidab30@gmail.com. **Both admin accounts were created and sign-in tested successfully**; credentials must be stored only in Supabase Auth, never in code or chat (user-shared passwords must not be persisted in project memory).
 - Pages done: home, Reviews archive, articles, About, Get Featured, order form, confirmation, privacy, terms.
 - Admin dashboard at /admin: sign-in gate, stats, article editor (drafts, scheduling, featured, badges, Experience Report, SEO), media library, order manager, settings panel (bio, stats, socials, packages, FAQs, categories, attributes).
 - First-review publishing flow established: Articles → New article → save & publish; homepage featured slot set via star control in Articles list.
@@ -34,5 +34,6 @@
 
 - FAQ specifics, travel/expense policies, service-area eligibility, turnaround expectations pending admin settings configuration.
 - Assumes genuine photography/content supplied by admin for published reviews.
+- User was advised to rotate the shared admin password via Supabase Auth since it was disclosed in chat; change not yet confirmed.
 - Stripe keys to be supplied later; test-mode validation required before launch.
 - Awaiting confirmation that the first review has been drafted and published after admin sign-in.
