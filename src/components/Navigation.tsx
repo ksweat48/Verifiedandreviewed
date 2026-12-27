@@ -21,8 +21,8 @@ export default function Navigation() {
 
   return (
     <header className="relative z-40 border-b border-bottle/15 bg-cream">
-      <div className="mx-auto flex min-h-[72px] max-w-journal items-center justify-between px-5 py-3 sm:min-h-[88px] sm:px-8 sm:py-4 lg:px-12">
-        <Link to="/" className="block w-[205px] sm:w-[250px]" onClick={closeMenu} aria-label="Verified & Reviewed home">
+      <div className="mx-auto flex min-h-[64px] max-w-journal items-center justify-between px-5 py-2 sm:min-h-[80px] sm:px-8 sm:py-3 lg:px-12">
+        <Link to="/" className="block w-[185px] sm:w-[225px]" onClick={closeMenu} aria-label="Verified & Reviewed home">
           <img src="/Verified_&_Reviewed_logo_lockup.png" alt="Verified & Reviewed" className="h-auto w-full" />
         </Link>
 
