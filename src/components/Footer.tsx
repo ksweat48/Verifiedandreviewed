@@ -67,6 +67,11 @@ export default function Footer({ settings }: FooterProps) {
                 {settings.contact_phone && <span className="block">{settings.contact_phone}</span>}
               </div>
             )}
+            <div className="mt-4 pt-4 border-t border-ink-800">
+              <Link to="/admin" className="text-xs text-ink-500 hover:text-coral-400 transition-colors">
+                Admin Login
+              </Link>
+            </div>
           </div>
         </div>
 
