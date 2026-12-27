@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Quote } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import ArticleCard from '../components/ArticleCard';
@@ -15,6 +15,7 @@ export default function HomePage() {
   const [featured, setFeatured] = useState<Article | null>(null);
   const [latest, setLatest] = useState<Article[]>([]);
   const [loading, setLoading] = useState(true);
+  const heroImageRef = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
     document.title = 'Verified & Reviewed — Worth the trip?';
@@ -36,33 +37,58 @@ export default function HomePage() {
     load();
   }, []);
 
+  useEffect(() => {
+    const image = heroImageRef.current;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (!image || reducedMotion.matches) return;
+
+    let frame = 0;
+    const updateParallax = () => {
+      frame = 0;
+      const maxOffset = window.innerWidth < 768 ? 32 : 56;
+      const offset = Math.min(window.scrollY * 0.12, maxOffset);
+      image.style.transform = `translate3d(0, ${offset}px, 0) scale(1.08)`;
+    };
+    const handleScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(updateParallax);
+    };
+
+    updateParallax();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, []);
+
   const hasContent = Boolean(featured || latest.length);
 
   return (
     <main>
       <section className="relative isolate h-[500px] overflow-hidden bg-cream sm:h-[540px] lg:h-[570px]" aria-labelledby="hero-title">
         <img
+          ref={heroImageRef}
           src="/Golden_light_in_a_bottle-green_bistro.png"
           alt="A warmly lit bottle-green bistro dining room"
-          className="absolute inset-0 h-full w-full object-cover object-[50%_center]"
+          className="absolute inset-0 h-full w-full origin-center object-cover object-[50%_center] will-change-transform"
           fetchPriority="high"
           loading="eager"
         />
         <div className="absolute inset-0 bg-bottle/10" aria-hidden="true" />
-        <div className="relative flex h-full items-center justify-center px-5 text-center sm:px-8 lg:px-12">
-          <div>
-            <h1 id="hero-title" className="text-5xl font-bold leading-[0.95] tracking-[-0.05em] text-bottle sm:text-6xl lg:text-7xl">Worth the trip?</h1>
-            <p className="mt-4 text-xs font-semibold uppercase tracking-widest2 text-bottle">With Davida Bostic</p>
+        <div className="relative flex h-full items-center justify-center px-4 text-center sm:px-8 lg:px-12">
+          <div className="-translate-y-5 animate-hero-reveal sm:-translate-y-6 lg:-translate-y-12">
+            <h1 id="hero-title" className="text-[clamp(40px,11vw,46px)] font-bold leading-[0.95] tracking-[-0.05em] text-bottle sm:text-[72px] md:text-[88px] lg:text-[104px]">Worth the trip?</h1>
+            <p className="mt-4 text-[13px] font-semibold uppercase tracking-widest2 text-bottle sm:text-[16px] lg:text-[17px]">With Davida Bostic</p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
               <a
                 href="#latest-reviews"
-                className="inline-flex items-center border border-bottle bg-bottle px-4 py-2.5 text-[10px] font-semibold uppercase tracking-editorial text-white transition-colors hover:bg-cedar"
+                className="inline-flex h-12 items-center justify-center border border-bottle bg-bottle px-5 text-[12px] font-semibold uppercase tracking-editorial text-cream transition-[background-color,color,transform] duration-300 hover:-translate-y-0.5 hover:bg-cedar focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron focus-visible:ring-offset-2 focus-visible:ring-offset-cream sm:px-6 sm:text-[14px]"
               >
                 Explore reviews ↓
               </a>
               <Link
                 to="/get-featured"
-                className="inline-flex items-center border border-saffron bg-saffron px-4 py-2.5 text-[10px] font-semibold uppercase tracking-editorial text-white transition-colors hover:bg-[#A94D12]"
+                className="inline-flex h-12 items-center justify-center border border-bottle bg-cream px-5 text-[12px] font-semibold uppercase tracking-editorial text-bottle transition-[background-color,color,transform] duration-300 hover:-translate-y-0.5 hover:bg-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron focus-visible:ring-offset-2 focus-visible:ring-offset-cream sm:px-6 sm:text-[14px]"
               >
                 Get Featured
               </Link>
@@ -117,13 +143,15 @@ export default function HomePage() {
           )}
 
           {latest.length > 0 && (
-            <section id="latest-reviews" className="scroll-mt-8 mx-auto max-w-journal px-5 py-24 sm:px-8 md:py-32 lg:px-12">
-              <div className="mb-10 flex items-end justify-between border-b border-bottle/20 pb-4">
-                <h2 className="text-2xl font-bold text-bottle md:text-3xl">Latest reviews</h2>
-                <Link to="/reviews" className="editorial-link text-[10px] uppercase">
-                  View all <ArrowUpRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
+            <section id="latest-reviews" className="scroll-mt-8 mx-auto max-w-journal px-5 pb-20 pt-12 sm:px-8 sm:pt-14 md:pb-28 lg:px-12 lg:pt-16">
+              <FadeUp>
+                <div className="mb-10 flex items-end justify-between border-b border-bottle/20 pb-4">
+                  <h2 className="text-[28px] font-bold text-bottle md:text-[36px] lg:text-[40px]">Latest reviews</h2>
+                  <Link to="/reviews" className="editorial-link text-[10px] uppercase">
+                    View all <ArrowUpRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
+              </FadeUp>
               <div className="grid grid-cols-1 gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-12 lg:gap-y-24">
                 {latest.map((article, index) => <ArticleCard key={article.id} article={article} index={index} />)}
               </div>

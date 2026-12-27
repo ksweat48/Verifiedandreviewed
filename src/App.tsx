@@ -44,7 +44,8 @@ function App() {
       {!isAdminRoute && <Navigation />}
       <div className={`flex flex-col ${isAdminRoute ? '' : 'min-h-screen bg-cream'}`}>
         <Suspense fallback={<PageLoader />}>
-          <Routes>
+          <div key={location.pathname} className="page-transition">
+            <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/reviews" element={<ReviewsPage />} />
             <Route path="/reviews/:slug" element={<ArticlePage />} />
@@ -56,8 +57,9 @@ function App() {
             <Route path="/privacy" element={<PrivacyPage />} />
             <Route path="/terms" element={<TermsPage />} />
             <Route path="/admin" element={<AdminPage />} />
-            <Route path="*" element={<NotFoundPage />} />
-          </Routes>
+              <Route path="*" element={<NotFoundPage />} />
+            </Routes>
+          </div>
         </Suspense>
         {!isAdminRoute && (
           <FooterWithSettings />
