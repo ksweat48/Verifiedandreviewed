@@ -17,9 +17,14 @@
 
 - Vite + React (JSX), Tailwind, Lucide React icons, React Router, Supabase backend.
 - Bottle Green, Saffron, Straw, Cream palette; supplied logo assets; photography-led layouts, generous whitespace, minimal navigation, responsive editorial spacing.
-- **Hero (approved composition):** `Golden_light_in_a_bottle-green_bistro.png` full-width beneath nav; the photo's central cream wall hosts the headline. Headline "Worth the trip?" + "With Davida Bostic" centered horizontally and **vertically centered** within the image. Two filled CTAs side by side: "Explore reviews" (Bottle Green fill, white text) and "Get Featured" (Saffron fill) linking to the featured-services page. No subtitle, marketing copy, badges, or decorative elements. Dark overlay deliberately light to keep the restaurant's natural warmth/colors visible.
-- **Hero sizing:** desktop height ~500–570px; nav header ~80–88px tall; layout aims to let the top of Latest Reviews peek into the initial desktop viewport. Mobile hero positioning tuned independently — no stretching or horizontal scroll; eager-loaded.
-- Uniform review cards — 4:3 landscape image ratio across homepage "Latest reviews", Reviews archive, and article "More to explore"; even grid/spacing; badge, headline, business name aligned beneath each image.
+- **Hero (approved):** `Golden_light_in_a_bottle-green_bistro.png` full-width beneath nav; headline sits on the photo's central cream wall. No subtitle/marketing copy/badges; light overlay only — never a heavy dark overlay or photo replacement.
+- **Hero typography (approved refinement):** headline "Worth the trip?" in Montserrat Bold, Bottle Green (#16241E) text (not white). Desktop 100–110px headline / 16–18px subtitle / 14px buttons; mobile 42–46px fluid headline / 13–14px subtitle / 12–13px buttons. Never clip or horizontal-scroll.
+- **Hero composition:** content shifted up ~40–60px on desktop into the open cream wall; mobile positioning tuned independently for balance.
+- **Hero buttons (updated):** "Explore Reviews" = Bottle Green (#16241E) bg, Cream (#F2EFE6) text, smooth-scrolls to Latest Reviews; "Get Featured" = Cream bg, Bottle Green text, links to featured/business-services page. Both ~48px tall, medium/semibold, square or minimally rounded, subtle hover transitions, accessible contrast/touch targets, balanced gap. Get Featured is no longer Saffron.
+- **Nav header:** desktop ~80–90px, mobile ~70–80px, logo/links vertically centered, logo proportions preserved.
+- **Latest Reviews spacing:** desktop top gap 56–64px, mobile 40–48px; section heading desktop 36–40px, mobile 26–28px; asymmetrical editorial layout and photography-first presentation preserved.
+- **Premium motion (approved direction):** subtle viewport reveal transitions on sections/cards; restrained hero parallax (photo moves slightly slower); gentle depth on selected photography; polished hovers on buttons/cards/nav; smooth app-like page transitions with scroll reset; all respecting `prefers-reduced-motion`.
+- Uniform review cards — 4:3 landscape image ratio across homepage "Latest reviews", Reviews archive, and article "More to explore"; badge, headline, business name aligned beneath each image.
 - Lazy loading for review images; responsive, accessible, paginated feeds.
 - Intentional "something good is on the way" empty state.
 - Admin dashboard at /admin: sign-in gate, stats, article editor (drafts, scheduling, featured star control, badges, Experience Report, verdict, weighted assessment, SEO), media library, order manager, settings panel.
@@ -27,18 +32,19 @@
 
 ## Decisions, constraints & rationale
 
+- Homepage work is a refinement, not a redesign — approved visual direction, sections, nav, photography, and backend all preserved; no new dependencies or promotional content.
 - Build, typecheck, and lint clean (one pre-existing non-blocking auth fast-refresh lint warning remains; leave unchanged).
 - Public-read policy on the admin-check helper resolved prior "permission denied" errors.
-- Admin authorization locked to ksweat48@gmail.com and Davidab30@gmail.com; credentials live only in Supabase Auth — never in code, chat, or memory.
+- Admin authorization locked to two approved email addresses; credentials live only in Supabase Auth — never in code, chat, or memory.
 - Three labeled sample articles seeded ("Sample:" prefix, first-line disclaimer, stock covers, full Experience Report, spaced dates). Delete as real reviews arrive; star ratings permanently refused.
 - Orders save as "pending payment"; **Stripe deferred** — connect via https://bolt.new/setup/stripe with server-side price validation, webhooks, idempotency; don't block site work on payments.
 - SEO: sitemap, robots.txt, canonical/OG tags, structured data, Netlify redirects from legacy URLs.
 - First-review flow: Articles → New article → save & publish; homepage featured slot via star control in Articles list.
-- "Get Featured" CTA connects the hero to the paid-coverage services funnel, not just the blog — confirm the destination page adequately explains the $199/$499 packages.
+- "Get Featured" CTA connects the hero to the paid-coverage services funnel — confirm the destination page adequately explains the $199/$499 packages.
 
 ## Open questions & assumptions
 
-- User hasn't yet confirmed the vertically centered hero + dual-CTA treatment on desktop and mobile; verify satisfaction before further hero tweaks.
+- Approved hero typography/positioning/CTA specs came from the user directly; verify satisfaction with the implemented result (especially fluid mobile headline and upward shift) before further hero tweaks.
 - FAQ specifics, travel/expense policies, service-area eligibility, turnaround expectations pending admin settings configuration.
 - Assumes genuine photography/content supplied by admin for published reviews; stock only in labeled samples.
 - Stripe keys to be supplied later; test-mode validation required before launch.
