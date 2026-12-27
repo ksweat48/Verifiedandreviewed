@@ -68,8 +68,8 @@ export default function HomePage() {
       <section className="relative isolate h-[500px] overflow-hidden bg-cream sm:h-[540px] lg:h-[570px]" aria-labelledby="hero-title">
         <img
           ref={heroImageRef}
-          src="/Golden_light_in_a_bottle-green_bistro.png"
-          alt="A warmly lit bottle-green bistro dining room"
+          src="/Vibrant_Sunlit_Spring_Restaurant.png"
+          alt="A sunlit spring restaurant dining room with green arches and fresh flowers"
           className="absolute inset-0 h-full w-full origin-center object-cover object-[50%_center] will-change-transform"
           fetchPriority="high"
           loading="eager"
