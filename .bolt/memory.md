@@ -17,8 +17,9 @@
 
 - Vite + React (JSX), Tailwind, Lucide React icons, React Router, Supabase backend.
 - Bottle Green, Saffron, Straw, Cream palette; supplied logo assets; photography-led layouts, generous whitespace, minimal navigation, responsive editorial spacing.
-- **Implemented:** Homepage hero — full-width `Golden_light_in_a_bottle-green_bistro.png` beneath the nav, edge to edge, soft bottle-green wash, "Worth the trip?" masthead overlaid bottom-left in cream text; mobile shows taller crop framing the warm-light side of the room; no stretching or horizontal scroll; eager-loaded. Dynamic featured review remains below the hero as a separate editorial piece.
-- **Implemented:** Uniform review cards — consistent 4:3 landscape image ratio across homepage "Latest reviews", Reviews archive, and article "More to explore"; no staggered offsets, even grid and spacing; badge, headline, business name aligned beneath each image. Open item: user may request a different mobile hero crop emphasis.
+- **Hero (approved composition):** `Golden_light_in_a_bottle-green_bistro.png` full-width beneath nav; the photo has a central cream wall designed to host the headline. Headline "Worth the trip?" + "With Davida Bostic" centered horizontally on that wall in Bottle Green type (sufficient contrast); only a minimal "Explore reviews ↓" scroll link to Latest Reviews — no subtitle, marketing copy, badges, or decorative elements. "A Visual Journal by Davida Bostic" removed as redundant. Dark overlay deliberately light to keep the restaurant's natural warmth/colors visible.
+- **Hero sizing:** desktop height ~500–570px; nav header ~80–88px tall; layout aims to let the top of Latest Reviews peek into the initial desktop viewport where screen height permits. Mobile hero positioning is tuned independently to preserve restaurant details and keep the headline centered — no stretching or horizontal scroll; eager-loaded.
+- Uniform review cards — consistent 4:3 landscape image ratio across homepage "Latest reviews", Reviews archive, and article "More to explore"; even grid/spacing; badge, headline, business name aligned beneath each image.
 - Lazy loading for review images; responsive, accessible, paginated feeds.
 - Intentional "something good is on the way" empty state.
 - Admin dashboard at /admin: sign-in gate, stats, article editor (drafts, scheduling, featured star control, badges, Experience Report, verdict, weighted assessment, SEO), media library, order manager, settings panel (bio, stats, socials, packages, FAQs, categories, attributes).
@@ -27,7 +28,6 @@
 ## Decisions, constraints & rationale
 
 - Build, typecheck, and lint clean (one pre-existing non-blocking auth fast-refresh lint warning remains; leave unchanged).
-- Earlier fixes: footer icon compatibility, missing social-links separator, unused article-page icon import.
 - Public-read policy on the admin-check helper resolved prior "permission denied" errors.
 - Admin authorization locked to ksweat48@gmail.com and Davidab30@gmail.com; both tested. Credentials live only in Supabase Auth — never in code, chat, or memory.
 - Three labeled sample articles seeded ("Sample:" prefix, first-line disclaimer, stock covers, full Experience Report, spaced dates): Daily Grind Coffeehouse, Maple & Main Kitchen, Luna Beauty Studio. Delete as real reviews arrive; star ratings permanently refused.
@@ -37,7 +37,7 @@
 
 ## Open questions & assumptions
 
-- Mobile hero crop not yet reviewed by user; ask which part of the image to emphasize if framing feels off on their phone.
+- User hasn't yet confirmed the new centered-on-cream-wall hero composition and lighter overlay on desktop and mobile; verify satisfaction before further hero tweaks.
 - FAQ specifics, travel/expense policies, service-area eligibility, turnaround expectations pending admin settings configuration.
 - Assumes genuine photography/content supplied by admin for published reviews; stock only in labeled samples.
 - Rotation of the previously disclosed admin password (via Supabase Auth) advised but not yet confirmed.
