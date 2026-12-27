@@ -19,7 +19,7 @@ export default function Footer({ settings }: FooterProps) {
         <div className="grid gap-12 md:grid-cols-[1.4fr_0.7fr_0.9fr] md:gap-16">
           <div>
             <div className="mb-7 flex items-center gap-4">
-              <img src="/Bottle_green_V%26R_monogram_icon.png" alt="" className="h-12 w-12" />
+              <img src="/Bottle_green_V&R_monogram_icon.png" alt="" className="h-12 w-12" />
               <p className="max-w-[220px] text-sm font-semibold uppercase leading-relaxed tracking-editorial text-cream">
                 Verified <span className="text-saffron">&amp;</span> Reviewed
               </p>
