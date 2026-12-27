@@ -16,16 +16,18 @@
 ## Visual design & UX direction
 
 - Vite + React (JSX), Tailwind, Lucide React icons, React Router, Supabase backend.
-- **Visual Journal redesign applied to public shell** (replaces old coral/Playfair/Inter system): Bottle Green, Saffron, Straw, Cream palette; supplied logo assets; new typography; photography-led layouts, generous whitespace, minimal navigation, responsive editorial spacing.
-- Public pages redesigned: homepage, Reviews archive, article pages, About, Get Featured. Data-driven routes and admin/order flows preserved intact.
+- Bottle Green, Saffron, Straw, Cream palette; supplied logo assets; photography-led layouts, generous whitespace, minimal navigation, responsive editorial spacing.
+- Homepage: full-width hero image `Golden_light_in_a_bottle-green_bistro.png` beneath the nav (approved plan; not yet implemented) — immersive, clean crop, no stretching, balanced hero height on mobile, no horizontal scroll; hero is eager-loaded. Dynamic featured review remains as editorial content below the hero, not replaced by the hero image.
+- Review previews: owner prefers **uniform card shapes** — identical aspect ratio for all review images, even 3-column desktop / 2-column tablet / 1-column mobile grid, equal spacing, no staggered vertical offsets, no mixed portrait/landscape proportions; badge, headline, business name aligned beneath each image. Apply the same treatment on homepage review section, Reviews archive, and related-review sections.
+- Keep lazy loading for review images; responsive, accessible, paginated feeds.
+- Intentional "something good is on the way" empty state.
 - Admin dashboard at /admin: sign-in gate, stats, article editor (drafts, scheduling, featured star control, badges, Experience Report, verdict, weighted assessment, SEO), media library, order manager, settings panel (bio, stats, socials, packages, FAQs, categories, attributes).
 - Footer Connect section includes a subtle "Admin Login" link (deliberately low-key).
-- Intentional "something good is on the way" empty state; responsive, accessible, lazy-loaded images, paginated feeds.
 
 ## Decisions, constraints & rationale
 
 - Build, typecheck, and lint clean (one pre-existing non-blocking auth fast-refresh lint warning remains; leave unchanged).
-- Fixed during redesign: footer icon compatibility (swapped for available neutral icon), missing separator in social-links list, unused icon import in article page.
+- Fixed during redesign: footer icon compatibility, missing separator in social-links list, unused icon import in article page.
 - Public-read policy on the admin-check helper resolved earlier "permission denied" errors on category lists and Get Featured.
 - Admin authorization locked to ksweat48@gmail.com and Davidab30@gmail.com; both accounts created and sign-in tested. Credentials live only in Supabase Auth — never in code, chat, or memory.
 - Three clearly-labeled sample articles seeded ("Sample:" prefix, first-line disclaimer, no ratings/badges, stock covers, full Experience Report, spaced dates): Daily Grind Coffeehouse, Maple & Main Kitchen, Luna Beauty Studio. Delete as real reviews arrive; star ratings permanently refused.
@@ -41,3 +43,4 @@
 - Stripe keys to be supplied later; test-mode validation required before launch.
 - Official light footer logo and Worth the Trip stamp assets awaited; fallbacks in place.
 - Awaiting confirmation that the first real review has been drafted/published and samples replaced.
+- Hero plan approved with stated assumption (hero image + dynamic featured article kept separate); awaiting "Implement this plan" — confirm user doesn't want the bistro image to fully replace the featured-review image.
