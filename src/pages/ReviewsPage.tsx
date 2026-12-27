@@ -77,7 +77,7 @@ export default function ReviewsPage() {
       ) : (
         <>
           <div className="grid grid-cols-1 gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-12 lg:gap-y-24">
-            {articles.map((article, index) => <ArticleCard key={article.id} article={article} index={index} editorial />)}
+            {articles.map((article, index) => <ArticleCard key={article.id} article={article} index={index} />)}
           </div>
           {total > articles.length && (
             <div className="mt-20 text-center">

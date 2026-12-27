@@ -40,10 +40,24 @@ export default function HomePage() {
 
   return (
     <main>
-      <section className="mx-auto max-w-journal px-5 pb-12 pt-16 text-center sm:px-8 md:pb-20 md:pt-24 lg:px-12">
-        <p className="text-[10px] font-semibold uppercase tracking-widest2 text-saffron">A visual journal by Davida Bostic</p>
-        <h1 className="mt-5 text-5xl font-bold tracking-[-0.04em] text-bottle sm:text-6xl md:text-8xl">Worth the trip?</h1>
-        <p className="mt-5 text-xs font-semibold uppercase tracking-widest2 text-cedar">With Davida Bostic</p>
+      <section className="relative isolate overflow-hidden bg-bottle text-cream" aria-labelledby="hero-title">
+        <div className="relative min-h-[480px] w-full sm:min-h-[560px] lg:min-h-[680px]">
+          <img
+            src="/Golden_light_in_a_bottle-green_bistro.png"
+            alt="A warmly lit bottle-green bistro dining room"
+            className="absolute inset-0 h-full w-full object-cover object-[62%_center] sm:object-center"
+            fetchPriority="high"
+            loading="eager"
+          />
+          <div className="absolute inset-0 bg-bottle/35" aria-hidden="true" />
+          <div className="relative flex min-h-[480px] items-end px-5 pb-12 sm:min-h-[560px] sm:px-8 sm:pb-16 lg:min-h-[680px] lg:px-12 lg:pb-20">
+            <div className="max-w-xl">
+              <p className="text-[10px] font-semibold uppercase tracking-widest2 text-straw">A visual journal by Davida Bostic</p>
+              <h1 id="hero-title" className="mt-5 text-5xl font-bold leading-[0.95] tracking-[-0.05em] text-cream sm:text-6xl md:text-8xl">Worth the trip?</h1>
+              <p className="mt-5 text-xs font-semibold uppercase tracking-widest2 text-cream/85">With Davida Bostic</p>
+            </div>
+          </div>
+        </div>
       </section>
 
       {loading ? (
@@ -100,7 +114,7 @@ export default function HomePage() {
                 </Link>
               </div>
               <div className="grid grid-cols-1 gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-12 lg:gap-y-24">
-                {latest.map((article, index) => <ArticleCard key={article.id} article={article} index={index} editorial />)}
+                {latest.map((article, index) => <ArticleCard key={article.id} article={article} index={index} />)}
               </div>
             </section>
           )}

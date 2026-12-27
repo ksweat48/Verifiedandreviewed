@@ -7,16 +7,13 @@ import type { Article } from '../types';
 interface ArticleCardProps {
   article: Article;
   index?: number;
-  editorial?: boolean;
 }
 
-export default function ArticleCard({ article, index = 0, editorial = false }: ArticleCardProps) {
-  const imageRatio = editorial ? (index % 3 === 1 ? 'aspect-[3/4]' : 'aspect-[4/3]') : 'aspect-[4/3]';
-
+export default function ArticleCard({ article, index = 0 }: ArticleCardProps) {
   return (
     <FadeUp delay={(index % 3) * 90} className="h-full">
-      <article className={`group h-full ${editorial && index % 3 === 1 ? 'md:pt-16' : ''}`}>
-        <Link to={`/reviews/${article.slug}`} className={`block overflow-hidden bg-ink-100 ${imageRatio}`}>
+      <article className="group h-full">
+        <Link to={`/reviews/${article.slug}`} className="block aspect-[4/3] overflow-hidden bg-ink-100">
           {article.cover_image_url ? (
             <img
               src={article.cover_image_url}
@@ -31,7 +28,7 @@ export default function ArticleCard({ article, index = 0, editorial = false }: A
           )}
         </Link>
         <div className="pt-5">
-          <div className="mb-3 flex items-center gap-3">
+          <div className="mb-3 flex min-h-5 items-center gap-3">
             <BadgeDisplay badge={article.badge} />
             {article.is_paid_coverage && <span className="text-[9px] uppercase tracking-widest2 text-cedar">Paid coverage</span>}
           </div>
