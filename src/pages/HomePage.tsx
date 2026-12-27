@@ -40,22 +40,25 @@ export default function HomePage() {
 
   return (
     <main>
-      <section className="relative isolate overflow-hidden bg-bottle text-cream" aria-labelledby="hero-title">
-        <div className="relative min-h-[480px] w-full sm:min-h-[560px] lg:min-h-[680px]">
-          <img
-            src="/Golden_light_in_a_bottle-green_bistro.png"
-            alt="A warmly lit bottle-green bistro dining room"
-            className="absolute inset-0 h-full w-full object-cover object-[62%_center] sm:object-center"
-            fetchPriority="high"
-            loading="eager"
-          />
-          <div className="absolute inset-0 bg-bottle/35" aria-hidden="true" />
-          <div className="relative flex min-h-[480px] items-end px-5 pb-12 sm:min-h-[560px] sm:px-8 sm:pb-16 lg:min-h-[680px] lg:px-12 lg:pb-20">
-            <div className="max-w-xl">
-              <p className="text-[10px] font-semibold uppercase tracking-widest2 text-straw">A visual journal by Davida Bostic</p>
-              <h1 id="hero-title" className="mt-5 text-5xl font-bold leading-[0.95] tracking-[-0.05em] text-cream sm:text-6xl md:text-8xl">Worth the trip?</h1>
-              <p className="mt-5 text-xs font-semibold uppercase tracking-widest2 text-cream/85">With Davida Bostic</p>
-            </div>
+      <section className="relative isolate h-[500px] overflow-hidden bg-cream sm:h-[540px] lg:h-[570px]" aria-labelledby="hero-title">
+        <img
+          src="/Golden_light_in_a_bottle-green_bistro.png"
+          alt="A warmly lit bottle-green bistro dining room"
+          className="absolute inset-0 h-full w-full object-cover object-[50%_center]"
+          fetchPriority="high"
+          loading="eager"
+        />
+        <div className="absolute inset-0 bg-bottle/10" aria-hidden="true" />
+        <div className="relative flex h-full justify-center px-5 pt-24 text-center sm:px-8 sm:pt-28 lg:px-12">
+          <div>
+            <h1 id="hero-title" className="text-5xl font-bold leading-[0.95] tracking-[-0.05em] text-bottle sm:text-6xl lg:text-7xl">Worth the trip?</h1>
+            <p className="mt-4 text-xs font-semibold uppercase tracking-widest2 text-bottle">With Davida Bostic</p>
+            <a
+              href="#latest-reviews"
+              className="mt-8 inline-flex items-center border border-bottle/70 px-4 py-2.5 text-[10px] font-semibold uppercase tracking-editorial text-bottle transition-colors hover:bg-bottle hover:text-cream"
+            >
+              Explore reviews ↓
+            </a>
           </div>
         </div>
       </section>
@@ -106,7 +109,7 @@ export default function HomePage() {
           )}
 
           {latest.length > 0 && (
-            <section className="mx-auto max-w-journal px-5 py-24 sm:px-8 md:py-32 lg:px-12">
+            <section id="latest-reviews" className="scroll-mt-8 mx-auto max-w-journal px-5 py-24 sm:px-8 md:py-32 lg:px-12">
               <div className="mb-10 flex items-end justify-between border-b border-bottle/20 pb-4">
                 <h2 className="text-2xl font-bold text-bottle md:text-3xl">Latest reviews</h2>
                 <Link to="/reviews" className="editorial-link text-[10px] uppercase">
