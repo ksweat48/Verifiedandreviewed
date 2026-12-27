@@ -69,7 +69,10 @@
   }
 
   .campaign-heading {
-    @apply font-display uppercase tracking-wide;
+    font-family: var(--vr-font-display);
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
   }
 
   .wordmark {
