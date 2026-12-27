@@ -49,16 +49,24 @@ export default function HomePage() {
           loading="eager"
         />
         <div className="absolute inset-0 bg-bottle/10" aria-hidden="true" />
-        <div className="relative flex h-full justify-center px-5 pt-24 text-center sm:px-8 sm:pt-28 lg:px-12">
+        <div className="relative flex h-full items-center justify-center px-5 text-center sm:px-8 lg:px-12">
           <div>
             <h1 id="hero-title" className="text-5xl font-bold leading-[0.95] tracking-[-0.05em] text-bottle sm:text-6xl lg:text-7xl">Worth the trip?</h1>
             <p className="mt-4 text-xs font-semibold uppercase tracking-widest2 text-bottle">With Davida Bostic</p>
-            <a
-              href="#latest-reviews"
-              className="mt-8 inline-flex items-center border border-bottle/70 px-4 py-2.5 text-[10px] font-semibold uppercase tracking-editorial text-bottle transition-colors hover:bg-bottle hover:text-cream"
-            >
-              Explore reviews ↓
-            </a>
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+              <a
+                href="#latest-reviews"
+                className="inline-flex items-center border border-bottle bg-bottle px-4 py-2.5 text-[10px] font-semibold uppercase tracking-editorial text-white transition-colors hover:bg-cedar"
+              >
+                Explore reviews ↓
+              </a>
+              <Link
+                to="/get-featured"
+                className="inline-flex items-center border border-saffron bg-saffron px-4 py-2.5 text-[10px] font-semibold uppercase tracking-editorial text-white transition-colors hover:bg-[#A94D12]"
+              >
+                Get Featured
+              </Link>
+            </div>
           </div>
         </div>
       </section>
