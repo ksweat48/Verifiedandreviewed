@@ -7,11 +7,7 @@
     "build": "node scripts/build-sitemap.mjs && vite build",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
-    "preview": "vite preview",
-    "netlify:dev": "netlify dev",
-    "netlify:build": "npm run build",
-    "netlify:deploy": "netlify deploy --prod",
-    "deploy": "npm run build && netlify deploy --prod"
+    "preview": "vite preview"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.39.3",

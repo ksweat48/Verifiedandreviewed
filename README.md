@@ -1,30 +1,41 @@
-Verifiedandreviewed
+# Verified & Reviewed
 
-## Deployment Instructions
+Verified & Reviewed is a photography-first editorial journal and business coverage platform built with React, Vite, Tailwind CSS, and Supabase.
 
-### Setting up Supabase Environment Variables in Netlify
+## Local development
 
-For the site to work properly in production, you need to add your Supabase credentials to Netlify:
+Install dependencies and start the local app with:
 
-1. Go to your Netlify dashboard
-2. Navigate to Site settings → Environment variables
-3. Add the following environment variables:
-   - `VITE_SUPABASE_URL` - Your Supabase project URL
-   - `VITE_SUPABASE_ANON_KEY` - Your Supabase anonymous key
-   - `SUPABASE_SERVICE_ROLE_KEY` - Your Supabase service role key (required for server-side functions)
-4. Redeploy your site
-
-You can find these values in your Supabase project dashboard under Project Settings → API. The service role key is needed for Netlify Functions to bypass Row Level Security when logging activities.
-
-### Local Development
-
-For local development with Netlify Functions, use:
 ```bash
-netlify dev
+npm install
+npm run dev
 ```
 
-This ensures Netlify Functions are properly served locally. Do not use `npm run dev` if you need the activity logging functionality to work.
+## Checks and production build
 
-### Other Environment Variables
+```bash
+npm run typecheck
+npm run lint
+npm run build
+```
 
-If you're using other services like WordPress, OpenAI, or Google Business Profile, you'll need to add those environment variables as well. See `.env.example` for a complete list.
+The production build also refreshes `public/sitemap.xml` with the currently published review pages.
+
+## Hosting
+
+The project is published through Bolt's built-in hosting and custom-domain service. Use Bolt's **Publish** menu to update the live site and **Domains & Hosting** to manage `verifiedandreviewed.com`.
+
+Set `VITE_SITE_URL` to the public domain so canonical links, social metadata, and the sitemap use the correct address.
+
+## Environment
+
+The browser requires these public Supabase settings:
+
+- `VITE_SUPABASE_URL`
+- `VITE_SUPABASE_ANON_KEY`
+
+Keep service-role keys and other private credentials outside browser-exposed variables.
+
+## Editorial workflow
+
+Published reviews are managed from the admin area. The public site displays published articles, category pages, article details, media, business coverage packages, and the order flow while keeping administrative tools behind the sign-in gate.

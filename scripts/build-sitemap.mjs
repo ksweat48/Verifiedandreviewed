@@ -5,7 +5,7 @@ import { writeFileSync, mkdirSync } from 'node:fs';
 // writes public/sitemap.xml before the Vite build runs.
 const url = process.env.VITE_SUPABASE_URL || process.env.SUPABASE_URL;
 const key = process.env.VITE_SUPABASE_ANON_KEY || process.env.SUPABASE_ANON_KEY;
-const siteUrl = (process.env.VITE_SITE_URL || 'https://www.verifiedandreviewed.com').replace(/\/$/, '');
+const siteUrl = (process.env.VITE_SITE_URL || 'https://verifiedandreviewed.com').replace(/\/$/, '');
 
 async function main() {
   let articleEntries = '';

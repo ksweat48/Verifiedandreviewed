@@ -30,8 +30,7 @@ function setCanonical(url: string) {
 }
 
 /**
- * Client-side SEO updates for SPA pages. This app is deployed to Netlify,
- * which prerenders public pages for crawlers; these updates keep the
+ * Client-side SEO updates for SPA pages. These updates keep the
  * document head correct for in-app navigation and social shares.
  */
 export function useSeo({ title, description, image, type = 'website', jsonLd }: MetaProps) {
